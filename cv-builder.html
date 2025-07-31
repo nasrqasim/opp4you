@@ -1,0 +1,1410 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV/Resume Builder - Opp4You</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css"> <!-- Link to your existing style.css for common styles -->
+    <style>
+        /* Custom CSS variables for consistent colors */
+        :root {
+            --primary-purple: #6B4EEB; /* Based on the header color in the provided image */
+            --light-purple: #8A72ED;
+            --dark-purple: #1a1a2e;
+            --button-gradient-start: #8A72ED;
+            --button-gradient-end: #6B4EEB;
+            --button-hover-gradient-start: #6B4EEB;
+            --button-hover-gradient-end: #8A72ED;
+        }
+
+        /* Custom styles for CV Builder */
+        body {
+            background-color: var(--primary-purple); /* Changed to match header */
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .btn-gradient {
+            background: linear-gradient(to right, var(--button-gradient-start), var(--button-gradient-end));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* Full rounded */
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(to right, var(--button-hover-gradient-start), var(--button-hover-gradient-end));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="url"], textarea, input[type="file"] { /* Added input[type="file"] */
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, input[type="url"]:focus, textarea:focus, input[type="file"]:focus { /* Added input[type="file"] */
+            outline: none;
+            ring: 2px;
+            ring-color: var(--light-purple);
+        }
+        .form-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light-purple);
+        }
+        .add-item-btn {
+            background-color: #22c55e; /* Green */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .add-item-btn:hover {
+            background-color: #16a34a;
+        }
+        .remove-item-btn {
+            background-color: #ef4444; /* Red */
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.3rem;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .remove-item-btn:hover {
+            background-color: #dc2626;
+        }
+
+        /* CV Preview Base Styles */
+        .cv-preview {
+            background-color: white;
+            color: #333;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            min-height: 800px; /* Standard A4 height approximation */
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            overflow: hidden; /* Ensure content stays within bounds */
+        }
+        .cv-preview h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .cv-preview h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #555;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.3rem;
+        }
+        .cv-preview h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 0.3rem;
+        }
+        .cv-preview p {
+            margin-bottom: 0.5rem;
+        }
+        .cv-preview ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .cv-preview ul li {
+            margin-bottom: 0.2rem;
+        }
+        .cv-preview .contact-info span {
+            margin-right: 1rem;
+        }
+        .cv-preview .experience-item, .cv-preview .education-item,
+        .cv-preview .project-item, .cv-preview .certification-item,
+        .cv-preview .volunteer-item, .cv-preview .language-item,
+        .cv-preview .interest-item {
+            margin-bottom: 1rem;
+        }
+        .cv-preview .experience-item h3, .cv-preview .education-item h3,
+        .cv-preview .project-item h3, .cv-preview .certification-item h3,
+        .cv-preview .volunteer-item h3 {
+            margin-bottom: 0.2rem;
+        }
+        .cv-preview .experience-item p, .cv-preview .education-item p,
+        .cv-preview .project-item p, .cv-preview .certification-item p,
+        .cv-preview .volunteer-item p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.2rem;
+        }
+        .cv-preview .skills-list span {
+            display: inline-block;
+            background-color: #f0f0f0;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.3rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Template 1 Specific Styles (Ivy League Inspired) */
+        .cv-template-1 h1 {
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .cv-template-1 .contact-info {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-1 h2 {
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.3rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        .cv-template-1 .skills-list {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-1 .skills-list span {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        .cv-template-1 .experience-item, .cv-template-1 .education-item,
+        .cv-template-1 .project-item, .cv-template-1 .certification-item,
+        .cv-template-1 .volunteer-item, .cv-template-1 .language-item,
+        .cv-template-1 .interest-item {
+            margin-bottom: 1.2rem;
+        }
+        .cv-template-1 .experience-item h3, .cv-template-1 .education-item h3,
+        .cv-template-1 .project-item h3, .cv-template-1 .certification-item h3,
+        .cv-template-1 .volunteer-item h3 {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .cv-template-1 .experience-item p, .cv-template-1 .education-item p {
+            font-size: 0.85rem;
+            color: #777;
+        }
+        .cv-template-1 ul {
+            list-style-type: disc;
+            margin-left: 1.2rem;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        /* Template 2 Specific Styles (Single Column Modern) */
+        .cv-template-2 {
+            padding: 2.5rem;
+        }
+        .cv-template-2 .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+        }
+        .cv-template-2 .header-left h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.2rem;
+            color: #222;
+        }
+        .cv-template-2 .header-left p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+        .cv-template-2 .header-right {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .cv-template-2 .header-right span {
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .cv-template-2 h2 {
+            font-size: 1.7rem;
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #555; /* Stronger border for sections */
+            padding-bottom: 0.5rem;
+        }
+        .cv-template-2 .experience-item, .cv-template-2 .education-item,
+        .cv-template-2 .project-item, .cv-template-2 .certification-item,
+        .cv-template-2 .volunteer-item, .cv-template-2 .language-item,
+        .cv-template-2 .interest-item {
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-2 .experience-item h3, .cv-template-2 .education-item h3,
+        .cv-template-2 .project-item h3, .cv-template-2 .certification-item h3,
+        .cv-template-2 .volunteer-item h3 {
+            font-size: 1.3rem;
+            color: #222;
+            margin-bottom: 0.1rem;
+        }
+        .cv-template-2 .experience-item .sub-info, .cv-template-2 .education-item .sub-info {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-2 ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .cv-template-2 .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .cv-template-2 .skills-list span {
+            background-color: #e6e6e6;
+            color: #333;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.4rem;
+        }
+        .cv-template-2 .language-item p {
+            display: inline-block;
+            margin-right: 1rem;
+            font-weight: 500;
+        }
+
+        /* Template 3 Specific Styles (Two Column Minimal) */
+        .cv-template-3 {
+            display: grid;
+            grid-template-columns: 1fr 2.5fr; /* Left column narrower, right wider */
+            gap: 2rem;
+            padding: 1.5rem;
+        }
+        .cv-template-3 .left-column {
+            background-color: #f8f8f8;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            color: #333;
+        }
+        .cv-template-3 .right-column {
+            padding: 1.5rem 0; /* Padding only top/bottom */
+        }
+        .cv-template-3 .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem auto;
+            display: block;
+            border: 2px solid #eee;
+        }
+        .cv-template-3 h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #222;
+            text-align: center; /* Center name in left column */
+        }
+        .cv-template-3 .job-title {
+            font-size: 1.1rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-3 .contact-info {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-3 .contact-info div {
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-3 .contact-info i {
+            width: 20px;
+            text-align: center;
+            margin-right: 0.5rem;
+            color: #888;
+        }
+        .cv-template-3 .left-column h2, .cv-template-3 .right-column h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.3rem;
+        }
+        .cv-template-3 .skills-list span {
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.3rem;
+            margin-right: 0.4rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+        }
+        .cv-template-3 .education-item, .cv-template-3 .experience-item {
+            margin-bottom: 1rem;
+        }
+        .cv-template-3 .experience-item h3, .cv-template-3 .education-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.1rem;
+        }
+        .cv-template-3 .experience-item p, .cv-template-3 .education-item p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.2rem;
+        }
+        .cv-template-3 .experience-item ul {
+            list-style-type: disc;
+            margin-left: 1rem;
+            font-size: 0.85rem;
+            color: #444;
+        }
+
+        /* New Templates Styles */
+        /* Template 4 (Oxford Academic) */
+        .cv-template-4 {
+            padding: 2.5rem;
+            background-color: #fdfdfd;
+            color: #333;
+        }
+        .cv-template-4 .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .cv-template-4 .header-section h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-4 .contact-info {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .cv-template-4 .contact-info span {
+            margin: 0 0.5rem;
+        }
+        .cv-template-4 .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #1a1a2e;
+            padding-bottom: 0.5rem;
+        }
+        .cv-template-4 .summary p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-4 .experience-item, .cv-template-4 .education-item,
+        .cv-template-4 .project-item, .cv-template-4 .certification-item,
+        .cv-template-4 .volunteer-item, .cv-template-4 .language-item,
+        .cv-template-4 .interest-item {
+            margin-bottom: 1.2rem;
+        }
+        .cv-template-4 .experience-item h3, .cv-template-4 .education-item h3,
+        .cv-template-4 .project-item h3, .cv-template-4 .certification-item h3,
+        .cv-template-4 .volunteer-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+        .cv-template-4 .experience-item .sub-info, .cv-template-4 .education-item .sub-info {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-4 ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .cv-template-4 .skills-list span {
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.3rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Template 5 (Harvard Classic) */
+        .cv-template-5 {
+            padding: 2.5rem;
+            background-color: #fdfdfd;
+            color: #333;
+        }
+        .cv-template-5 h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+        }
+        .cv-template-5 .contact-info {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        .cv-template-5 .contact-info span {
+            margin: 0 0.5rem;
+        }
+        .cv-template-5 .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #1a1a2e;
+            padding-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+        .cv-template-5 .experience-item, .cv-template-5 .education-item,
+        .cv-template-5 .project-item, .cv-template-5 .certification-item,
+        .cv-template-5 .volunteer-item, .cv-template-5 .language-item,
+        .cv-template-5 .interest-item {
+            margin-bottom: 1rem;
+        }
+        .cv-template-5 .experience-item h3, .cv-template-5 .education-item h3,
+        .cv-template-5 .project-item h3, .cv-template-5 .certification-item h3,
+        .cv-template-5 .volunteer-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.1rem;
+        }
+        .cv-template-5 .experience-item .sub-info, .cv-template-5 .education-item .sub-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        .cv-template-5 ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .cv-template-5 .skills-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two columns for skills */
+            gap: 0.5rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .cv-template-5 .skills-list li {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+        }
+
+        /* Template 6 (Modern Two-Column - Ahmed Gulal Inspired) */
+        .cv-template-6 {
+            display: grid;
+            grid-template-columns: 1.2fr 2.5fr; /* Left column narrower, right wider */
+            gap: 1.5rem;
+            padding: 0; /* No padding on main container, sections will have it */
+            background-color: #fdfdfd;
+            color: #333;
+        }
+        .cv-template-6 .left-column {
+            background-color: #2c3e50; /* Dark blue/grey background */
+            color: white;
+            padding: 2rem;
+            min-height: 100%; /* Ensure it stretches */
+        }
+        .cv-template-6 .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem auto;
+            display: block;
+            border: 3px solid #6B4EEB; /* Primary purple border */
+        }
+        .cv-template-6 .left-column .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #8A72ED; /* Light purple for titles */
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        .cv-template-6 .left-column .contact-info div {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .cv-template-6 .left-column .contact-info i {
+            margin-right: 0.5rem;
+            color: #8A72ED;
+        }
+        .cv-template-6 .left-column ul {
+            list-style-type: none; /* No bullets */
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-6 .left-column ul li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .cv-template-6 .left-column .skills-list li {
+            position: relative;
+            padding-left: 15px; /* Space for custom bullet */
+        }
+        .cv-template-6 .left-column .skills-list li::before {
+            content: '•'; /* Custom bullet */
+            color: #8A72ED;
+            position: absolute;
+            left: 0;
+        }
+        .cv-template-6 .left-column .language-item p {
+            margin-bottom: 0.2rem;
+        }
+        .cv-template-6 .right-column {
+            padding: 2rem;
+        }
+        .cv-template-6 .right-column h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .cv-template-6 .right-column .job-title-header {
+            font-size: 1.5rem;
+            color: #6B4EEB;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .cv-template-6 .right-column .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #6B4EEB;
+            padding-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        .cv-template-6 .right-column .summary p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-6 .right-column .experience-item, .cv-template-6 .education-item {
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-6 .right-column .experience-item h3, .cv-template-6 .education-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.1rem;
+        }
+        .cv-template-6 .right-column .experience-item .sub-info, .cv-template-6 .education-item .sub-info {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-6 .right-column ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        /* Template 7 (Professional Timeline) */
+        .cv-template-7 {
+            padding: 2.5rem;
+            background-color: #fdfdfd;
+            color: #333;
+            position: relative;
+        }
+        .cv-template-7 .timeline-line {
+            position: absolute;
+            left: 3.5rem; /* Adjust to align with content */
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #ddd;
+        }
+        .cv-template-7 .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .cv-template-7 .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-7 .contact-info {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .cv-template-7 .contact-info span {
+            margin: 0 0.5rem;
+        }
+        .cv-template-7 .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #1a1a2e;
+            padding-bottom: 0.5rem;
+            position: relative;
+            padding-left: 2rem; /* Space for timeline dot */
+        }
+        .cv-template-7 .section-title::before {
+            content: '';
+            position: absolute;
+            left: 3.4rem; /* Align with timeline line */
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background-color: #6B4EEB; /* Primary purple dot */
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .cv-template-7 .timeline-item {
+            position: relative;
+            margin-left: 3.5rem; /* Align content next to timeline */
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-7 .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem; /* Adjust to align with timeline line */
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            background-color: #8A72ED; /* Light purple dot */
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .cv-template-7 .timeline-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.1rem;
+        }
+        .cv-template-7 .timeline-item .sub-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        .cv-template-7 ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .cv-template-7 .skills-list span {
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.3rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Template 8 (Skills-Focused) */
+        .cv-template-8 {
+            padding: 2.5rem;
+            background-color: #fdfdfd;
+            color: #333;
+        }
+        .cv-template-8 .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .cv-template-8 .header-section h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-8 .job-title-header {
+            font-size: 1.5rem;
+            color: #6B4EEB;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .cv-template-8 .contact-info {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .cv-template-8 .contact-info span {
+            margin: 0 0.5rem;
+        }
+        .cv-template-8 .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #6B4EEB;
+            padding-bottom: 0.5rem;
+        }
+        .cv-template-8 .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .cv-template-8 .skill-category h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-8 .skill-category ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .cv-template-8 .skill-category li {
+            background-color: #e0e0e0;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.3rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+        .cv-template-8 .experience-item, .cv-template-8 .education-item {
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-8 .experience-item h3, .cv-template-8 .education-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.1rem;
+        }
+        .cv-template-8 .experience-item .sub-info, .cv-template-8 .education-item .sub-info {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-8 ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        /* Template 9 (Creative Header) */
+        .cv-template-9 {
+            background-color: #fdfdfd;
+            color: #333;
+        }
+        .cv-template-9 .header-band {
+            background-color: #6B4EEB; /* Primary purple band */
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .cv-template-9 .header-band h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-9 .header-band .job-title-header {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-9 .header-band .contact-info {
+            font-size: 1rem;
+        }
+        .cv-template-9 .header-band .contact-info span {
+            margin: 0 0.8rem;
+        }
+        .cv-template-9 .main-content {
+            padding: 2rem 2.5rem;
+        }
+        .cv-template-9 .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #8A72ED;
+            padding-bottom: 0.5rem;
+        }
+        .cv-template-9 .experience-item, .cv-template-9 .education-item {
+            margin-bottom: 1.5rem;
+        }
+        .cv-template-9 .experience-item h3, .cv-template-9 .education-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.1rem;
+        }
+        .cv-template-9 .experience-item .sub-info, .cv-template-9 .education-item .sub-info {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-9 ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .cv-template-9 .skills-list span {
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.3rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Template 10 (Academic Focus) */
+        .cv-template-10 {
+            padding: 2.5rem;
+            background-color: #fdfdfd;
+            color: #333;
+        }
+        .cv-template-10 .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .cv-template-10 .header-section h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-10 .contact-info {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .cv-template-10 .contact-info span {
+            margin: 0 0.5rem;
+        }
+        .cv-template-10 .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #1a1a2e;
+            padding-bottom: 0.5rem;
+        }
+        .cv-template-10 .education-item, .cv-template-10 .experience-item,
+        .cv-template-10 .project-item, .cv-template-10 .certification-item,
+        .cv-template-10 .volunteer-item, .cv-template-10 .language-item,
+        .cv-template-10 .interest-item {
+            margin-bottom: 1.2rem;
+        }
+        .cv-template-10 .education-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+        .cv-template-10 .education-item .sub-info {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .cv-template-10 .publication-item {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .cv-template-10 .publication-item strong {
+            color: #333;
+        }
+        .cv-template-10 ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .cv-template-10 .skills-list span {
+            background-color: #e0e0e0;
+            color: #333;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.3rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+
+        /* Responsive adjustments for two-column layout */
+        @media (max-width: 1024px) { /* Adjust breakpoint for smaller screens */
+            .cv-template-3, .cv-template-6 {
+                grid-template-columns: 1fr; /* Stack columns on smaller screens */
+            }
+            .cv-template-3 .left-column, .cv-template-3 .right-column,
+            .cv-template-6 .left-column, .cv-template-6 .right-column {
+                padding: 1.5rem; /* Add padding back to right column when stacked */
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-light-purple selection:text-white">
+
+    <!-- Header -->
+    <header class="bg-primary-purple p-4 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold text-white">Opp4You</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <ul class="hidden md:flex space-x-8 text-lg font-medium">
+                <li><a href="index.html" class="text-white hover:text-light-purple transition duration-300">Home</a></li>
+                <li><a href="jobs.html" class="text-white hover:text-light-purple transition duration-300">Jobs</a></li>
+                <li><a href="companies.html" class="text-white hover:text-light-purple transition duration-300">Companies</a></li>
+                <li><a href="trainings.html" class="text-white hover:text-light-purple transition duration-300">Trainings</a></li>
+                <li><a href="resources.html" class="text-white hover:text-light-purple transition duration-300">Resources</a></li>
+                <li><a href="index.html#about" class="text-white hover:text-light-purple transition duration-300">About</a></li>
+                <!-- Admin link is handled by script.js based on auth status -->
+                <li id="admin-link-desktop" class="hidden"><a href="admin.html" class="text-white hover:text-light-purple transition duration-300 font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4">
+                <!-- Search Input and Button -->
+                <div class="relative">
+                    <button id="search-button" class="text-white hover:text-light-purple transition duration-300">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <input type="text" id="global-search-input" placeholder="Search..." class="absolute top-10 right-0 w-48 p-2 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple text-white placeholder-white hidden z-50">
+                </div>
+                <button id="newsletter-button" class="text-white hover:text-light-purple transition duration-300">
+                    <i class="fas fa-bell text-xl"></i>
+                </button>
+                <div id="auth-buttons">
+                    <button id="signin-button" class="py-2 px-4 rounded-full border border-white text-white hover:bg-white hover:text-primary-purple transition duration-300">
+                        Sign In
+                    </button>
+                    <button id="signup-button" class="py-2 px-4 rounded-full bg-light-purple text-white hover:bg-dark-purple transition duration-300">
+                        Sign Up
+                    </button>
+                </div>
+                <div id="user-info" class="hidden flex items-center space-x-2">
+                    <span id="welcome-message" class="text-white text-lg font-medium"></span>
+                    <button id="signout-button" class="py-2 px-4 rounded-full bg-red-500 hover:bg-red-700 transition duration-300">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="md:hidden fixed inset-0 bg-primary-purple bg-opacity-95 z-40 hidden flex flex-col items-center justify-center space-y-8 text-2xl">
+            <button id="close-menu-button" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
+            <ul class="flex flex-col space-y-6 text-white text-center">
+                <li><a href="index.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Home</a></li>
+                <li><a href="jobs.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Jobs</a></li>
+                <li><a href="companies.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Companies</a></li>
+                <li><a href="trainings.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Trainings</a></li>
+                <li><a href="resources.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Resources</a></li>
+                <li><a href="index.html#about" class="hover:text-light-purple transition duration-300 mobile-menu-link">About</a></li>
+                <li id="admin-link-mobile" class="hidden"><a href="admin.html" class="hover:text-light-purple transition duration-300 mobile-menu-link font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="flex flex-col space-y-4 mt-8">
+                <button id="mobile-signin-button" class="py-2 px-6 rounded-full border border-white text-white hover:bg-white hover:text-primary-purple transition duration-300">
+                    Sign In
+                </button>
+                <button id="mobile-signup-button" class="py-2 px-6 rounded-full bg-light-purple text-white hover:bg-dark-purple transition duration-300">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto py-8">
+        <h1 class="text-4xl font-bold text-center mb-8">CV/Resume Builder</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Input Form Section -->
+            <div class="glass-card p-6 rounded-lg shadow-lg">
+                <h2 class="form-section-title mb-6">Your Details</h2>
+                <form id="cv-form" class="space-y-6">
+                    <!-- Template Selection -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-light-purple">Choose Template</h3>
+                        <div class="flex flex-wrap gap-4">
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template1" class="form-radio text-light-purple" checked>
+                                <span class="ml-2 text-white">Template 1 (Classic)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template2" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 2 (Modern)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template3" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 3 (Two-Column)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template4" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 4 (Oxford Academic)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template5" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 5 (Harvard Classic)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template6" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 6 (Modern Two-Column)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template7" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 7 (Professional Timeline)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template8" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 8 (Skills-Focused)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template9" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 9 (Creative Header)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="cv-template" value="template10" class="form-radio text-light-purple">
+                                <span class="ml-2 text-white">Template 10 (Academic Focus)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-light-purple">Personal Information <span class="text-red-400">*</span></h3>
+                        <div>
+                            <label for="full-name" class="block text-lg font-medium mb-2">Full Name</label>
+                            <input type="text" id="full-name" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label for="job-title-header" class="block text-lg font-medium mb-2">Desired Job Title (for Header)</label>
+                            <input type="text" id="job-title-header" placeholder="Lead Business Analyst">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-lg font-medium mb-2">Email</label>
+                            <input type="email" id="email" placeholder="john.doe@example.com" required>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-lg font-medium mb-2">Phone</label>
+                            <input type="tel" id="phone" placeholder="+1234567890">
+                        </div>
+                        <div>
+                            <label for="city-country" class="block text-lg font-medium mb-2">City, Country</label>
+                            <input type="text" id="city-country" placeholder="Dallas, TX">
+                        </div>
+                        <div>
+                            <label for="linkedin" class="block text-lg font-medium mb-2">LinkedIn Profile URL (Optional)</label>
+                            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/johndoe">
+                        </div>
+                        <div>
+                            <label for="portfolio" class="block text-lg font-medium mb-2">Portfolio/Website URL (Optional)</label>
+                            <input type="url" id="portfolio" placeholder="https://johndoe.com">
+                        </div>
+                        <div>
+                            <label for="profile-image-upload" class="block text-lg font-medium mb-2">Profile Image (For Template 3 & 6 - Optional)</label>
+                            <input type="file" id="profile-image-upload" accept="image/*">
+                        </div>
+                    </div>
+
+                    <!-- Professional Summary or Objective -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-light-purple">Professional Summary or Objective (Optional)</h3>
+                        <textarea id="summary" rows="5" placeholder="A brief overview of your professional background and goals..."></textarea>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div class="space-y-4" id="education-section">
+                        <h3 class="text-xl font-semibold text-light-purple">Education <span class="text-red-400">*</span></h3>
+                        <div id="education-entries" class="space-y-4">
+                            <!-- Education entries will be added here by JS -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-education"><i class="fas fa-plus mr-2"></i> Add Education</button>
+                    </div>
+
+                    <!-- Work Experience / Internships -->
+                    <div class="space-y-4" id="experience-section">
+                        <h3 class="text-xl font-semibold text-light-purple">Work Experience / Internships <span class="text-red-400">* (if any)</span></h3>
+                        <div id="experience-entries" class="space-y-4">
+                            <!-- Experience entries will be added here by JS -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-experience"><i class="fas fa-plus mr-2"></i> Add Experience</button>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-light-purple">Skills <span class="text-red-400">*</span></h3>
+                        <div>
+                            <label for="hard-skills" class="block text-lg font-medium mb-2">Hard Skills (comma-separated)</label>
+                            <input type="text" id="hard-skills" placeholder="JavaScript, React, Node.js, Excel" required>
+                        </div>
+                        <div>
+                            <label for="soft-skills" class="block text-lg font-medium mb-2">Soft Skills (Optional - comma-separated)</label>
+                            <input type="text" id="soft-skills" placeholder="Communication, Teamwork, Problem-solving">
+                        </div>
+                    </div>
+
+                    <!-- Projects / Academic Projects (Optional) -->
+                    <div class="space-y-4" id="projects-section">
+                        <h3 class="text-xl font-semibold text-light-purple">Projects / Academic Projects (Optional)</h3>
+                        <div id="project-entries" class="space-y-4">
+                            <!-- Project entries will be added here by JS -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-project"><i class="fas fa-plus mr-2"></i> Add Project</button>
+                    </div>
+
+                    <!-- Certifications / Courses (Optional) -->
+                    <div class="space-y-4" id="certifications-section">
+                        <h3 class="text-xl font-semibold text-light-purple">Certifications / Courses (Optional)</h3>
+                        <div id="certification-entries" class="space-y-4">
+                            <!-- Certification entries will be added here by JS -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-certification"><i class="fas fa-plus mr-2"></i> Add Certification</button>
+                    </div>
+
+                    <!-- Volunteer Work / Extracurricular Activities (Optional) -->
+                    <div class="space-y-4" id="volunteer-section">
+                        <h3 class="text-xl font-semibold text-light-purple">Volunteer Work / Extracurricular Activities (Optional)</h3>
+                        <div id="volunteer-entries" class="space-y-4">
+                            <!-- Volunteer entries will be added here by JS -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-volunteer"><i class="fas fa-plus mr-2"></i> Add Volunteer Work</button>
+                    </div>
+
+                    <!-- Languages (Optional) -->
+                    <div class="space-y-4" id="languages-section">
+                        <h3 class="text-xl font-semibold text-light-purple">Languages (Optional)</h3>
+                        <div id="language-entries" class="space-y-4">
+                            <!-- Language entries will be added here by JS -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-language"><i class="fas fa-plus mr-2"></i> Add Language</button>
+                    </div>
+
+                    <!-- Hobbies & Interests (Optional) -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-light-purple">Hobbies & Interests (Optional)</h3>
+                        <div>
+                            <label for="hobbies" class="block text-lg font-medium mb-2">Hobbies (comma-separated)</label>
+                            <input type="text" id="hobbies" placeholder="Reading, Hiking, Photography">
+                        </div>
+                    </div>
+
+                    <!-- References (Optional) -->
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-light-purple">References (Optional)</h3>
+                        <div>
+                            <label for="references" class="block text-lg font-medium mb-2">References</label>
+                            <input type="text" id="references" value="Available upon request." placeholder="Available upon request.">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center space-x-4 mt-8">
+                        <button type="button" id="generate-pdf-btn" class="btn-gradient py-3 px-8 rounded-full text-lg font-semibold">
+                            <i class="fas fa-file-pdf mr-2"></i> Generate PDF
+                        </button>
+                        <button type="button" id="generate-docx-btn" class="btn-gradient py-3 px-8 rounded-full text-lg font-semibold bg-blue-600 hover:bg-blue-700">
+                            <i class="fas fa-file-word mr-2"></i> Generate DOCX (Coming Soon)
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- CV Preview Section -->
+            <div class="glass-card p-6 rounded-lg shadow-lg">
+                <h2 class="form-section-title mb-6">Live Preview</h2>
+                <div id="cv-preview-area" class="cv-preview">
+                    <!-- CV content will be dynamically generated here -->
+                    <p class="text-center text-gray-500">Fill out the form and choose a template to see your CV preview here.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-purple py-12 px-4">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 text-white">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold">Opp4You</span>
+                </div>
+                <p class="text-gray-300 text-sm">Connecting global talent with remote and international career opportunities. Founded by Nasrullah Qasim to democratize access to worldwide careers.</p>
+                <!-- Added personal contact information -->
+                <p class="text-gray-300 text-sm"><i class="fas fa-phone mr-2"></i>+92 315 2914836 (Phone/WhatsApp)</p>
+                <p class="text-300 text-sm"><i class="fas fa-envelope mr-2"></i>nasrqasimroonjha10@gmail.com</p>
+                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-2"></i>Bela, Lasbela District, Balochistan, Pakistan</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">For Job Seekers</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="jobs.html" class="hover:text-light-purple transition duration-300">Browse Jobs</a></li>
+                    <li><a href="trainings.html" class="hover:text-light-purple transition duration-300">Training Programs</a></li>
+                    <li><a href="resources.html" class="hover:text-light-purple transition duration-300">Career Resources</a></li>
+                    <li><a href="cv-builder.html" class="hover:text-light-purple transition duration-300">Resume Builder</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Interview Tips</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Salary Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">For Employers</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Post a Job</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Search Candidates</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Pricing Plans</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Employer Resources</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Success Stories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Company</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="about.html" class="hover:text-light-purple transition duration-300">About Us</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Our Team</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Careers</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Press</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Help Center</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Cookie Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto text-center text-gray-400 text-sm mt-12 border-t border-gray-700 pt-8">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.linkedin.com/in/nasr-qasim-roonjha/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin-in text-xl"></i></a>
+                <a href="https://www.facebook.com/NasrqasimRoonjha" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="https://twitter.com/Nasrullahqasim01" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="https://www.instagram.com/stories/itsmecaptainnasr/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram text-xl"></i></a>
+            </div>
+            <p>&copy; 2025 Opp4You. All rights reserved.</p>
+            <p>Founded by Nasrullah Qasim</p>
+        </div>
+    </footer>
+
+    <!-- Modals for Sign In / Sign Up (from index.html, for consistency) -->
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-modal absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign In</h2>
+            <form id="signin-form" class="space-y-4">
+                <div>
+                    <label for="signin-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signin-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signin-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signin-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign In</button>
+            </form>
+            <p id="modal-message-box" class="text-red-400 text-center mt-4"></p>
+            <p class="text-center mt-4 text-gray-300">Don't have an account? <a href="#" id="switch-to-signup" class="text-light-purple hover:underline">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-modal absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign Up</h2>
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <label for="signup-username" class="block text-lg font-medium mb-2">Username</label>
+                    <input type="text" id="signup-username" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signup-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signup-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-confirm-password" class="block text-lg font-medium mb-2">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign Up</button>
+            </form>
+            <p id="signup-modal-message-box" class="text-red-400 text-center mt-4"></p>
+            <p class="text-center mt-4 text-gray-300">Already have an account? <a href="#" id="switch-to-signin-from-signup" class="text-light-purple hover:underline">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- Script for html2pdf.js and cv-builder-script.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script type="module" src="cv-builder-script.js"></script>
+    <script type="module" src="script.js"></script> <!-- Keep your main script for auth modals -->
+</body>
+</html>

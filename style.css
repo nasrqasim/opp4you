@@ -1,0 +1,188 @@
+ /* Custom colors based on the provided document */
+:root {
+    --primary-purple: #6B4EEB; /* Main background and header */
+    --light-purple: #8A72F7; /* Lighter purple accents */
+    --dark-purple: #5A3ECB; /* Darker purple for hover/active states */
+    --orange-accent: #FF8C00; /* Accent color for "Remote Career", "Opportunities", "Category" */
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.1); /* Semi-transparent white for cards */
+    --card-border: rgba(255, 255, 255, 0.2);
+    --button-gradient-start: #8A72F7;
+    --button-gradient-end: #6B4EEB;
+    --button-hover-gradient-start: #6B4EEB;
+    --button-hover-gradient-end: #5A3ECB;
+
+    /* New gradient colors for icons */
+    --gradient-blue-start: #007bff; /* Example blue */
+    --gradient-blue-end: #00c6ff;   /* Example lighter blue */
+
+    --gradient-pink-start: #ff007f; /* Example pink */
+    --gradient-pink-end: #ff8c00;   /* Example orange-pink */
+
+    --gradient-green-start: #28a745; /* Example green */
+    --gradient-green-end: #20c997;   /* Example lighter green */
+
+    --gradient-orange-start: #fd7e14; /* Example orange */
+    --gradient-orange-end: #ffc107;   /* Example yellow-orange */
+
+    /* Added new gradients for Finance and Support icons */
+    --gradient-purple-start: #6f42c1; /* Example purple */
+    --gradient-purple-end: #8a2be2;   /* Example lighter purple */
+
+    --gradient-teal-start: #20c997;   /* Example teal */
+    --gradient-teal-end: #17a2b8;     /* Example darker teal */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-purple);
+    color: var(--text-light);
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+.animate-slide-in-left { animation: slideInLeft 0.6s ease-out forwards; }
+.animate-slide-in-right { animation: slideInRight 0.6s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 0.6s ease-out forwards; }
+
+/* Animation delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-900 { animation-delay: 0.9s; }
+.delay-1000 { animation-delay: 1s; }
+.delay-1100 { animation-delay: 1.1s; }
+.delay-1200 { animation-delay: 1.2s; }
+.delay-1300 { animation-delay: 1.3s; }
+.delay-1400 { animation-delay: 1.4s; }
+.delay-1500 { animation-delay: 1.5s; }
+.delay-1600 { animation-delay: 1.6s; }
+.delay-1700 { animation-delay: 1.7s; }
+.delay-1800 { animation-delay: 1.8s; }
+.delay-1900 { animation-delay: 1.9s; }
+.delay-2000 { animation-delay: 2s; }
+.delay-2100 { animation-delay: 2.1s; }
+.delay-2200 { animation-delay: 2.2s; }
+.delay-2300 { animation-delay: 2.3s; }
+.delay-2400 { animation-delay: 2.4s; }
+.delay-2500 { animation-delay: 2.5s; }
+.delay-2600 { animation-delay: 2.6s; }
+.delay-2700 { animation-delay: 2.7s; }
+.delay-2800 { animation-delay: 2.8s; }
+.delay-2900 { animation-delay: 2.9s; }
+.delay-3000 { animation-delay: 3s; }
+.delay-3100 { animation-delay: 3.1s; }
+.delay-3200 { animation-delay: 3.2s; }
+.delay-3300 { animation-delay: 3.3s; }
+.delay-3400 { animation-delay: 3.4s; }
+.delay-3500 { animation-delay: 3.5s; }
+.delay-3600 { animation-delay: 3.6s; }
+.delay-3700 { animation-delay: 3.7s; }
+.delay-3800 { animation-delay: 3.8s; }
+.delay-3900 { animation-delay: 3.9s; }
+.delay-4000 { animation-delay: 4s; }
+.delay-4100 { animation-delay: 4.1s; }
+.delay-4200 { animation-delay: 4.2s; }
+.delay-4300 { animation-delay: 4.3s; }
+.delay-4400 { animation-delay: 4.4s; }
+.delay-4500 { animation-delay: 4.5s; }
+.delay-4600 { animation-delay: 4.6s; }
+.delay-4700 { animation-delay: 4.7s; }
+.delay-4800 { animation-delay: 4.8s; }
+.delay-4900 { animation-delay: 4.9s; }
+.delay-5000 { animation-delay: 5s; }
+.delay-5100 { animation-delay: 5.1s; }
+.delay-5200 { animation-delay: 5.2s; }
+
+
+/* Specific styling for glassmorphism effect */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Custom button gradient */
+.btn-gradient {
+    background: linear-gradient(to right, var(--button-gradient-start), var(--button-gradient-end));
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(to right, var(--button-hover-gradient-start), var(--button-hover-gradient-end));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.text-orange-accent {
+    color: var(--orange-accent);
+}
+
+/* Ensure elements are initially hidden for JS animation */
+.animated-element {
+    opacity: 0;
+}
+
+/* Modal styles */
+.modal {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal.hidden {
+    opacity: 0;
+    pointer-events: none; /* Disable interactions when hidden */
+}
+
+/* New icon background gradients */
+.icon-bg-gradient-blue {
+    background: linear-gradient(to bottom right, var(--gradient-blue-start), var(--gradient-blue-end));
+}
+
+.icon-bg-gradient-pink {
+    background: linear-gradient(to bottom right, var(--gradient-pink-start), var(--gradient-pink-end));
+}
+
+.icon-bg-gradient-green {
+    background: linear-gradient(to bottom right, var(--gradient-green-start), var(--gradient-green-end));
+}
+
+.icon-bg-gradient-orange {
+    background: linear-gradient(to bottom right, var(--gradient-orange-start), var(--gradient-orange-end));
+}
+
+.icon-bg-gradient-purple {
+    background: linear-gradient(to bottom right, var(--gradient-purple-start), var(--gradient-purple-end));
+}
+
+.icon-bg-gradient-teal {
+    background: linear-gradient(to bottom right, var(--gradient-teal-start), var(--gradient-teal-end));
+}

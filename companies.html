@@ -1,0 +1,801 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companies - Opp4You</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom CSS variables for consistent colors */
+        :root {
+            --primary-purple: #6B4EEB;
+            --light-purple: #8A72ED;
+            --dark-purple: #1a1a2e;
+            --button-gradient-start: #8A72ED;
+            --button-gradient-end: #6B4EEB;
+            --button-hover-gradient-start: #6B4EEB;
+            --button-hover-gradient-end: #8A72ED;
+            --orange-accent: #FF7F50; /* Coral color for accents */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-purple);
+            color: #ffffff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08); /* Slightly more opaque for better visibility */
+            backdrop-filter: blur(12px); /* Slightly more blur */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Stronger border */
+            border-radius: 1.25rem; /* Slightly more rounded corners */
+            box-shadow: 0 6px 40px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+            padding: 2rem; /* Increased padding */
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease; /* Smoother transition */
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 18rem; /* Adjusted min-height for consistent card height */
+        }
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02); /* More pronounced lift and scale */
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25); /* Stronger hover shadow */
+            background: rgba(255, 255, 255, 0.12); /* Brighter on hover */
+        }
+        .glass-card h2, .glass-card h3 {
+            font-size: 2rem; /* Consistent heading size */
+            font-weight: 700;
+            color: #ffffff; /* Ensure card headings are white */
+            margin-bottom: 0.75rem;
+        }
+        .glass-card p {
+            font-size: 1rem;
+            color: #ffffff; /* Consistent text color */
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Allows paragraph to take up available space */
+        }
+        .glass-card ul {
+            color: #ffffff;
+        }
+        .glass-card .btn-gradient {
+            background: linear-gradient(to right, var(--button-gradient-start), var(--button-gradient-end));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: auto; /* Ensures button sticks to the bottom */
+        }
+        .glass-card .btn-gradient:hover {
+            background: linear-gradient(to right, var(--button-hover-gradient-start), var(--button-hover-gradient-end));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Styling for the main attractive heading */
+        .attractive-heading {
+            font-size: 4rem; /* Even larger for impact */
+            line-height: 1.2;
+            font-weight: 900; /* Extra bold */
+            text-align: center;
+            margin-bottom: 3.5rem; /* More space below */
+            color: #FFFFFF; /* Solid white for clarity */
+            /* Simulating a dark outline with multiple text shadows for better visibility */
+            text-shadow: -2px -2px 0 #000000,
+                         2px -2px 0 #000000,
+                         -2px 2px 0 #000000,
+                         2px 2px 0 #000000,
+                         0px 0px 15px rgba(255, 255, 255, 0.8), /* Soft white glow */
+                         0 10px 20px rgba(0, 0, 0, 0.8); /* Stronger, deeper shadow */
+            letter-spacing: 0.1em; /* Increased letter spacing */
+        }
+    </style>
+</head>
+<body class="selection:bg-light-purple selection:text-white">
+
+    <!-- Header -->
+    <header class="bg-primary-purple p-4 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold text-white">Opp4You</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <ul class="hidden md:flex space-x-8 text-lg font-medium">
+                <li><a href="index.html" class="text-white hover:text-light-purple transition duration-300">Home</a></li>
+                <li><a href="jobs.html" class="text-white hover:text-light-purple transition duration-300">Jobs</a></li>
+                <li><a href="companies.html" class="text-white hover:text-light-purple transition duration-300">Companies</a></li>
+                <li><a href="trainings.html" class="text-white hover:text-light-purple transition duration-300">Trainings</a></li>
+                <li><a href="resources.html" class="text-white hover:text-light-purple transition duration-300">Resources</a></li>
+                <li><a href="index.html#about" class="text-white hover:text-light-purple transition duration-300">About</a></li>
+                <!-- Admin link will be managed by script.js -->
+                <li id="admin-link-desktop" class="hidden"><a href="admin.html" class="hover:text-light-purple transition duration-300 font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4">
+                <!-- Search Input and Button -->
+                <div class="relative">
+                    <button id="search-button" class="text-white hover:text-light-purple transition duration-300">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <input type="text" id="global-search-input" placeholder="Search..." class="absolute top-10 right-0 w-48 p-2 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple text-white placeholder-white hidden z-50">
+                </div>
+                <button id="newsletter-button" class="text-white hover:text-light-purple transition duration-300">
+                    <i class="fas fa-bell text-xl"></i>
+                </button>
+                <div id="auth-buttons">
+                    <button id="signin-button" class="py-2 px-4 rounded-full border border-white text-white hover:bg-white hover:text-primary-purple transition duration-300">
+                        Sign In
+                    </button>
+                    <button id="signup-button" class="py-2 px-4 rounded-full bg-light-purple text-white hover:bg-dark-purple transition duration-300">
+                        Sign Up
+                    </button>
+                </div>
+                <div id="user-info" class="hidden flex items-center space-x-2">
+                    <span id="welcome-message" class="text-white text-lg font-medium"></span>
+                    <button id="signout-button" class="py-2 px-4 rounded-full bg-red-500 hover:bg-red-700 transition duration-300">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="md:hidden fixed inset-0 bg-primary-purple bg-opacity-95 z-40 hidden flex flex-col items-center justify-center space-y-8 text-2xl">
+            <button id="close-menu-button" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
+            <ul class="flex flex-col space-y-6 text-white text-center">
+                <li><a href="index.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Home</a></li>
+                <li><a href="jobs.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Jobs</a></li>
+                <li><a href="companies.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Companies</a></li>
+                <li><a href="trainings.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Trainings</a></li>
+                <li><a href="resources.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Resources</a></li>
+                <li><a href="index.html#about" class="hover:text-light-purple transition duration-300 mobile-menu-link">About</a></li>
+                <li id="admin-link-mobile" class="hidden"><a href="admin.html" class="hover:text-light-purple transition duration-300 mobile-menu-link font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="flex flex-col space-y-4 mt-8">
+                <button id="mobile-signin-button" class="py-2 px-6 rounded-full border border-white text-white hover:bg-white hover:text-primary-purple transition duration-300">
+                    Sign In
+                </button>
+                <button id="mobile-signup-button" class="py-2 px-6 rounded-full bg-light-purple text-white hover:bg-dark-purple transition duration-300">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-16 px-4 text-center">
+        <h1 class="attractive-heading">
+            Explore Top <span class="text-orange-accent">Companies</span>
+        </h1>
+        <p class="text-lg mb-12 text-gray-200">
+            Discover companies offering remote and international opportunities.
+        </p>
+
+        <section class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <!-- Company Card 1: Google -->
+            <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-100">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/4285F4?text=G" alt="Google Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Google</h3>
+                        <p class="text-sm text-gray-300">Tech, Research, Innovation</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4 flex-grow">
+                    Explore global roles in tech, research, and innovation.
+                </p>
+                <a href="https://careers.google.com" target="_blank" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Company Card 2: Microsoft -->
+            <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-200">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/0078D4?text=M" alt="Microsoft Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Microsoft</h3>
+                        <p class="text-sm text-gray-300">Software, Cloud, Hardware</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4 flex-grow">
+                    Offers remote, hybrid, and international positions in various departments.
+                </p>
+                <a href="https://careers.microsoft.com" target="_blank" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Company Card 3: Airbnb -->
+            <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-300">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/FF5A5F?text=A" alt="Airbnb Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Airbnb</h3>
+                        <p class="text-sm text-gray-300">Travel, Hospitality, Tech</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4 flex-grow">
+                    Known for its flexible work policy and global presence.
+                </p>
+                <a href="https://careers.airbnb.com" target="_blank" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Company Card 4: GitLab -->
+            <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-400">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/FC6D26?text=G" alt="GitLab Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">GitLab</h3>
+                        <p class="text-sm text-gray-300">DevOps, Engineering</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4 flex-grow">
+                    A fully remote company hiring globally across engineering, marketing, and more.
+                </p>
+                <a href="https://about.gitlab.com/jobs" target="_blank" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Company Card 5: Spotify -->
+            <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-500">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/1DB954?text=S" alt="Spotify Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Spotify</h3>
+                        <p class="text-sm text-gray-300">Music, Tech, Design</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4 flex-grow">
+                    Offers a "Work From Anywhere" program with global roles in tech, content, and design.
+                </p>
+                <a href="https://lifeatspotify.com" target="_blank" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Company Card 6: Toptal -->
+            <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-600">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/3A7DFF?text=T" alt="Toptal Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white">Toptal</h3>
+                        <p class="text-sm text-gray-300">Freelance, Tech, Design</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4 flex-grow">
+                    A fully remote company connecting top freelancers with global clients; also hires for internal roles.
+                </p>
+                <a href="https://www.toptal.com/careers" target="_blank" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+
+            <!-- Existing Company Cards (Hidden) -->
+            <!-- These cards are hidden as per your request to replace them with the new ones.
+                 They are kept here commented out for reference if needed later. -->
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=TC" alt="TechCorp Global Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">TechCorp Global</h3>
+                        <p class="text-sm text-gray-300">Software & IT Services</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    A leading global technology company specializing in innovative software solutions and cloud services.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=SX" alt="StartupXYZ Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">StartupXYZ</h3>
+                        <p class="text-sm text-gray-300">Fintech & Innovation</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    A fast-growing fintech startup disrupting the financial industry with cutting-edge digital solutions.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=DS" alt="DesignStudio Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">DesignStudio</h3>
+                        <p class="text-sm text-gray-300">Creative & Digital Design</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    An award-winning design agency focused on creating stunning user experiences and brand identities.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=CT" alt="CloudTech Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">CloudTech Solutions</h3>
+                        <p class="text-sm text-gray-300">Cloud & DevOps</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Specializing in scalable cloud infrastructure and robust DevOps practices for global enterprises.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=AI" alt="AI Innovations Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">AI Innovations</h3>
+                        <p class="text-sm text-gray-300">Artificial Intelligence</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Pioneering AI research and development to create intelligent solutions for complex real-world problems.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=GC" alt="GrowthCo Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">GrowthCo Marketing</h3>
+                        <p class="text-sm text-gray-300">Digital Marketing</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    A performance-driven digital marketing agency helping businesses achieve exponential growth online.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=IS" alt="Innovate Solutions Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">Innovate Solutions</h3>
+                        <p class="text-sm text-gray-300">Software Development</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Building custom software and web applications for diverse industries with a focus on innovation.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=HD" alt="HelpDesk Inc. Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">HelpDesk Inc.</h3>
+                        <p class="text-sm text-gray-300">Customer Support</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Providing exceptional customer support services to businesses, ensuring client satisfaction.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=FN" alt="FinanceFlow Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">FinanceFlow</h3>
+                        <p class="text-sm text-gray-300">Financial Consulting</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Offering expert financial consulting and advisory services to individuals and corporations.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=HR" alt="PeopleConnect Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">PeopleConnect HR</h3>
+                        <p class="text-sm text-gray-300">Human Resources</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    A dedicated HR solutions provider, focusing on talent acquisition, management, and development.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=SC" alt="GlobalLogistics Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">GlobalLogistics</h3>
+                        <p class="text-sm text-gray-300">Logistics & Supply Chain</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Optimizing global supply chains and logistics for efficient and timely delivery solutions.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=PR" alt="MediaBridge Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">MediaBridge PR</h3>
+                        <p class="text-sm text-gray-300">Public Relations</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Building and managing public perception for brands through strategic communication and media relations.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=ED" alt="EduContent Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">EduContent</h3>
+                        <p class="text-sm text-gray-300">Education & Content</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Developing engaging educational content and learning platforms for a global audience.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=CY" alt="SecureNet Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">SecureNet Solutions</h3>
+                        <p class="text-sm text-gray-300">Cybersecurity</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Providing advanced cybersecurity solutions to protect businesses from evolving digital threats.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=AR" alt="FutureViz Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">FutureViz AR/VR</h3>
+                        <p class="text-sm text-gray-300">Augmented/Virtual Reality</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Innovating in augmented and virtual reality to create immersive experiences for various applications.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=QA" alt="QualityFirst Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">QualityFirst Testing</h3>
+                        <p class="text-sm text-gray-300">Quality Assurance</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Ensuring the highest quality software products through rigorous testing and quality assurance processes.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=SU" alt="BrandBoost Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">BrandBoost Social</h3>
+                        <p class="text-sm text-gray-300">Social Media Marketing</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Crafting compelling social media strategies to elevate brand presence and engage target audiences.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=SA" alt="SalesForcePro Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">SalesForcePro</h3>
+                        <p class="text-sm text-gray-300">Sales & CRM Solutions</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Empowering sales teams with advanced CRM tools and strategies to maximize revenue and customer relations.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=GR" alt="NonProfitAid Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">NonProfitAid</h3>
+                        <p class="text-sm text-gray-300">Non-profit Consulting</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Supporting non-profit organizations with strategic consulting, fundraising, and grant writing services.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="glass-card p-6 rounded-xl text-left hidden">
+                <div class="flex items-center mb-4">
+                    <img src="https://placehold.co/60x60/ffffff/6B4EEB?text=DB" alt="DataManage Logo" class="rounded-full mr-4">
+                    <div>
+                        <h3 class="text-xl font-semibold">DataManage Solutions</h3>
+                        <p class="text-sm text-gray-300">Database & Data Management</p>
+                    </div>
+                </div>
+                <p class="text-gray-200 text-sm mb-4">
+                    Providing robust database solutions and data management strategies for businesses of all sizes.
+                </p>
+                <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                    View Jobs <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+        <a href="index.html" class="btn-gradient mt-12 py-3 px-8 rounded-full text-lg font-semibold">
+            Back to Home
+        </a>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-purple py-12 px-4">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 text-white">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold">Opp4You</span>
+                </div>
+                <p class="text-gray-300 text-sm">Connecting global talent with remote and international career opportunities. Founded by Nasrullah Qasim to democratize access to worldwide careers.</p>
+                <!-- Added personal contact information -->
+                <p class="text-gray-300 text-sm"><i class="fas fa-phone mr-2"></i>+92 315 2914836 (Phone/WhatsApp)</p>
+                <p class="text-gray-300 text-sm"><i class="fas fa-envelope mr-2"></i>nasrqasimroonjha10@gmail.com</p>
+                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-2"></i>Bela, Lasbela District, Balochistan, Pakistan</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">For Job Seekers</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="jobs.html" class="hover:text-light-purple transition duration-300">Browse Jobs</a></li>
+                    <li><a href="trainings.html" class="hover:text-light-purple transition duration-300">Training Programs</a></li>
+                    <li><a href="resources.html" class="hover:text-light-purple transition duration-300">Career Resources</a></li>
+                    <li><a href="cv-builder.html" class="hover:text-light-purple transition duration-300">Resume Builder</a></li>
+                    <li><a href="interview-prep-guide.html" class="hover:text-light-purple transition duration-300">Interview Tips</a></li>
+                    <li><a href="salary-guide.html" class="hover:text-light-purple transition duration-300">Salary Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">For Employers</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Post a Job</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Search Candidates</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Pricing Plans</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Employer Resources</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Success Stories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Company</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">About Us</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Our Team</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Careers</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Press</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Help Center</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Cookie Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto text-center text-gray-400 text-sm mt-12 border-t border-gray-700 pt-8">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.linkedin.com/in/nasr-qasim-roonjha/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin-in text-xl"></i></a>
+                <a href="https://www.facebook.com/NasrqasimRoonjha" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="https://twitter.com/Nasrullahqasim01" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="https://www.instagram.com/stories/itsmecaptainnasr/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram text-xl"></i></a>
+            </div>
+            <p>&copy; 2025 Opp4You. All rights reserved.</p>
+            <p>Founded by Nasrullah Qasim</p>
+        </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-button absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign In</h2>
+            <form id="signin-form" class="space-y-4">
+                <div>
+                    <label for="signin-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signin-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signin-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signin-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign In</button>
+                <p id="signin-error-message" class="text-red-400 text-center mt-4 hidden"></p>
+            </form>
+            <p class="text-center mt-4 text-gray-300">Don't have an account? <a href="#" id="switch-to-signup" class="text-light-purple hover:underline">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-button absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign Up</h2>
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <label for="signup-username" class="block text-lg font-medium mb-2">Username</label>
+                    <input type="text" id="signup-username" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signup-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signup-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign Up</button>
+                <p id="signup-error-message" class="text-red-400 text-center mt-4 hidden"></p>
+            </form>
+            <p class="text-center mt-4 text-gray-300">Already have an account? <a href="#" id="switch-to-signin" class="text-light-purple hover:underline">Sign In</a></p>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+    <script type="module">
+        // This script runs only on companies.html
+        import { initializeFirebase, updateUIForAuthenticatedUser, updateUIForSignedOutUser } from './script.js';
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initializeFirebase(); // Ensure Firebase is initialized
+
+            // Re-attach modal and auth listeners for this page
+            const auth = getAuth();
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    await updateUIForAuthenticatedUser(user.uid);
+                } else {
+                    updateUIForSignedOutUser();
+                }
+            });
+
+            const signupModal = document.getElementById('signup-modal');
+            const signinModal = document.getElementById('signin-modal');
+            const openModal = (modal) => { modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; };
+            const closeModal = (modal) => { modal.classList.add('hidden'); document.body.style.overflow = ''; };
+
+            document.querySelectorAll('.close-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    closeModal(signupModal);
+                    closeModal(signinModal);
+                });
+            });
+
+            document.getElementById('signin-button').addEventListener('click', () => openModal(signinModal));
+            document.getElementById('signup-button').addEventListener('click', () => openModal(signupModal));
+            if (document.getElementById('mobile-signin-button')) {
+                document.getElementById('mobile-signin-button').addEventListener('click', () => openModal(signinModal));
+            }
+            if (document.getElementById('mobile-signup-button')) {
+                document.getElementById('mobile-signup-button').addEventListener('click', () => openModal(signupModal));
+            }
+            if (document.getElementById('signout-button')) {
+                document.getElementById('signout-button').addEventListener('click', async () => {
+                    try {
+                        await signOut(auth);
+                        console.log("User signed out from companies.html.");
+                    } catch (error) {
+                        console.error("Sign out error from companies.html:", error);
+                    }
+                });
+            }
+
+            document.getElementById('switch-to-signin').addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(signupModal);
+                openModal(signinModal);
+            });
+
+            document.getElementById('switch-to-signup').addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(signinModal);
+                openModal(signupModal);
+            });
+
+            // Mobile menu toggle for companies.html
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeMenuButton = document.getElementById('close-menu-button');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+            const openMobileMenu = () => { mobileMenu.classList.remove('hidden'); document.body.style.overflow = 'hidden'; };
+            const closeMobileMenu = () => { mobileMenu.classList.add('hidden'); document.body.style.overflow = ''; };
+
+            if (mobileMenuButton) mobileMenuButton.addEventListener('click', openMobileMenu);
+            if (closeMenuButton) closeMenuButton.addEventListener('click', closeMobileMenu);
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+        });
+    </script>
+</body>
+</html>

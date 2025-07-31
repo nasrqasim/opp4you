@@ -1,0 +1,622 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opp4You - Opportunities for You</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Keyframe animation for the gradient background */
+        @keyframes gradient-xy {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        .animate-gradient-xy {
+            animation: gradient-xy 15s ease infinite alternate;
+            background-size: 400% 400%;
+        }
+
+        /* Styling for the main animated section */
+        .about-section-container {
+            background-color: #2d3748; /* Darker gray for the card itself */
+            border-radius: 1.5rem; /* Rounded-2xl */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2); /* Deeper shadow */
+            padding: 2.5rem; /* p-10 */
+            overflow: hidden;
+            position: relative;
+            z-index: 1; /* Ensure content is above background */
+        }
+
+        /* Subtle overlay for glass effect */
+        .about-section-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.05); /* Very subtle white overlay */
+            border-radius: inherit; /* Inherit parent's border-radius */
+            z-index: 0;
+        }
+
+        .profile-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 2px solid #8B5CF6; /* Purple border */
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .profile-card img {
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Specific styles for the text elements to ensure visibility */
+        .text-gradient-purple-orange {
+            background: linear-gradient(to right, #8B5CF6, #FF8C00); /* Purple to DarkOrange */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent; /* Fallback for browsers that don't support background-clip */
+        }
+    </style>
+</head>
+<body class="selection:bg-light-purple selection:text-white">
+
+    <!-- Global Message Box (for success/error messages) -->
+    <div id="global-message-box" class="message-box hidden fixed top-4 left-1/2 -translate-x-1/2 px-6 py-3 rounded-lg shadow-lg text-white z-[1000]"></div>
+
+    <!-- Header -->
+    <header class="bg-primary-purple p-4 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 animated-element animate-slide-in-left">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold text-white">Opp4You</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <ul class="hidden md:flex space-x-8 text-lg font-medium animated-element animate-fade-in delay-200">
+                <li><a href="jobs.html" class="hover:text-light-purple transition duration-300">Jobs</a></li>
+                <li><a href="companies.html" class="hover:text-light-purple transition duration-300">Companies</a></li>
+                <li><a href="trainings.html" class="hover:text-light-purple transition duration-300">Trainings</a></li>
+                <li><a href="resources.html" class="hover:text-light-purple transition duration-300">Resources</a></li>
+                <li><a href="#about" class="hover:text-light-purple transition duration-300">About</a></li>
+                <li><a href="#contact" class="hover:text-light-purple transition duration-300">Contact</a></li>
+                <li id="admin-link-desktop" class="hidden"><a href="admin.html" class="hover:text-light-purple transition duration-300 font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4 animated-element animate-slide-in-right delay-300">
+                <!-- Search Input and Button -->
+                <div class="relative">
+                    <button id="search-button" class="text-white hover:text-light-purple transition duration-300">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <!-- Added global-search-input-field for easier JS targeting -->
+                    <input type="text" id="global-search-input" placeholder="Search jobs by title or location..." class="absolute top-10 right-0 w-64 p-2 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple text-white placeholder-white hidden z-50">
+                </div>
+                <button id="newsletter-button" class="text-white hover:text-light-purple transition duration-300">
+                    <i class="fas fa-bell text-xl"></i>
+                </button>
+                <div id="auth-buttons">
+                    <button id="signin-button" class="py-2 px-4 rounded-full border border-white hover:bg-white hover:text-primary-purple transition duration-300">
+                        Sign In
+                    </button>
+                    <button id="signup-button" class="py-2 px-4 rounded-full bg-light-purple hover:bg-dark-purple transition duration-300">
+                        Sign Up
+                    </button>
+                </div>
+                <div id="user-info" class="hidden flex items-center space-x-2">
+                    <span id="welcome-message" class="text-white text-lg font-medium"></span>
+                    <button id="signout-button" class="py-2 px-4 rounded-full bg-red-500 hover:bg-red-700 transition duration-300">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="md:hidden fixed inset-0 bg-primary-purple bg-opacity-95 z-40 hidden flex flex-col items-center justify-center space-y-8 text-2xl">
+            <button id="close-menu-button" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
+            <ul class="flex flex-col space-y-6 text-white text-center">
+                <li><a href="jobs.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Jobs</a></li>
+                <li><a href="companies.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Companies</a></li>
+                <li><a href="trainings.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Training</a></li>
+                <li><a href="resources.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Resources</a></li>
+                <li><a href="#about" class="hover:text-light-purple transition duration-300 mobile-menu-link">About</a></li>
+                <li><a href="#contact" class="hover:text-light-purple transition duration-300 mobile-menu-link">Contact</a></li>
+                <li id="admin-link-mobile" class="hidden"><a href="admin.html" class="hover:text-light-purple transition duration-300 mobile-menu-link font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="flex flex-col space-y-4 mt-8">
+                <button id="mobile-signin-button" class="py-2 px-6 rounded-full border border-white text-white hover:bg-white hover:text-primary-purple transition duration-300">
+                    Sign In
+                </button>
+                <button id="mobile-signup-button" class="py-2 px-6 rounded-full bg-light-purple text-white hover:bg-dark-purple transition duration-300">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen flex items-center justify-center text-center p-4">
+            <div class="z-10 max-w-4xl mx-auto">
+                <h1 class="text-6xl md:text-7xl font-extrabold mb-4 leading-tight animated-element animate-fade-in delay-400">
+                    Find Your Dream <br> <span class="text-orange-accent">Remote Career</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 animated-element animate-fade-in delay-500">
+                    Connect with global opportunities and build your international <br class="hidden md:block"> career from anywhere in the world
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-4 animated-element animate-scale-in delay-600">
+                    <div class="glass-card flex items-center p-4 rounded-full w-full md:w-auto">
+                        <i class="fas fa-briefcase text-light-purple text-xl mr-3"></i>
+                        <input type="text" id="job-title-keyword" placeholder="Job title or keyword" class="bg-transparent focus:outline-none text-white placeholder-white::placeholder w-full">
+                    </div>
+                    <div class="glass-card flex items-center p-4 rounded-full w-full md:w-auto">
+                        <i class="fas fa-map-marker-alt text-light-purple text-xl mr-3"></i>
+                        <input type="text" id="job-location" placeholder="Location" class="bg-transparent focus:outline-none text-white placeholder-white::placeholder w-full">
+                    </div>
+                    <button id="search-jobs-button" class="btn-gradient py-4 px-8 rounded-full text-lg font-semibold w-full md:w-auto">
+                        <i class="fas fa-search mr-2"></i> Search Jobs
+                    </button>
+                </div>
+                <div class="mt-12 flex flex-wrap justify-center gap-8 text-center">
+                    <div class="animated-element animate-fade-in delay-700">
+                        <p class="text-4xl font-bold">10K+</p>
+                        <p class="text-lg">Active Jobs</p>
+                    </div>
+                    <div class="animated-element animate-fade-in delay-800">
+                        <p class="text-4xl font-bold">500+</p>
+                        <p class="text-lg">Companies</p>
+                    </div>
+                    <div class="animated-element animate-fade-in delay-900">
+                        <p class="text-4xl font-bold">50+</p>
+                        <p class="text-lg">Countries</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Opportunities Section -->
+        <section id="featured-opportunities-section" class="py-16 px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 animated-element animate-fade-in delay-1000">
+                Featured <span class="text-orange-accent">Opportunities</span>
+            </h2>
+            <p class="text-lg mb-12 animated-element animate-fade-in delay-1100">
+                Discover hand-picked remote positions from top companies worldwide
+            </p>
+            <div id="featured-job-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Job cards will be dynamically inserted here by script.js -->
+                <p class="text-center text-gray-400 col-span-full">Loading featured jobs...</p>
+            </div>
+            <a href="jobs.html" class="btn-gradient mt-12 py-3 px-8 rounded-full text-lg font-semibold animated-element animate-fade-in delay-1800">
+                View All Jobs
+            </a>
+        </section>
+
+        <!-- Search Results Section (initially hidden) -->
+        <section id="search-results-section" class="py-16 px-4 text-center hidden">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4">
+                Search <span class="text-orange-accent">Results</span>
+            </h2>
+            <!-- Removed the persistent message here -->
+            <div id="search-job-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Search results will be dynamically inserted here -->
+            </div>
+            <button id="back-to-featured-button" class="btn-gradient mt-12 py-3 px-8 rounded-full text-lg font-semibold">
+                Back to Featured Jobs
+            </button>
+        </section>
+
+        <!-- Browse by Category Section -->
+        <section id="categories" class="py-16 px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 animated-element animate-fade-in delay-1900">
+                Browse by <span class="text-orange-accent">Category</span>
+            </h2>
+            <p class="text-lg mb-12 animated-element animate-fade-in delay-2000">
+                Find opportunities in your field of expertise
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Category Card 1 -->
+                <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-2100">
+                    <div class="icon-bg-gradient-blue p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-code text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Technology</h3>
+                    <p class="text-gray-300 mb-4">2,500+ jobs</p>
+                    <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                        Explore opportunities <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Category Card 2 -->
+                <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-2200">
+                    <div class="icon-bg-gradient-pink p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-palette text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Design</h3>
+                    <p class="text-gray-300 mb-4">800+ jobs</p>
+                    <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                        Explore opportunities <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Category Card 3 -->
+                <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-2300">
+                    <div class="icon-bg-gradient-green p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-chart-line text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Marketing</h3>
+                    <p class="text-gray-300 mb-4">1,200+ jobs</p>
+                    <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                        Explore opportunities <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Category Card 4 -->
+                <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-2400">
+                    <div class="icon-bg-gradient-orange p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-bullhorn text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Sales</h3>
+                    <p class="text-gray-300 mb-4">900+ jobs</p>
+                    <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                        Explore opportunities <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Category Card 5 -->
+                <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-2500">
+                    <div class="icon-bg-gradient-purple p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-wallet text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Finance</h3>
+                    <p class="text-gray-300 mb-4">600+ jobs</p>
+                    <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                        Explore opportunities <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Category Card 6 -->
+                <div class="glass-card p-6 rounded-xl text-left animated-element animate-scale-in delay-2600">
+                    <div class="icon-bg-gradient-teal p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-headset text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Support</h3>
+                    <p class="text-gray-300 mb-4">400+ jobs</p>
+                    <a href="#" class="text-light-purple hover:text-white transition duration-300">
+                        Explore opportunities <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Opportunities Section -->
+        <section id="training" class="py-16 px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 animated-element animate-fade-in delay-2700">
+                Training <span class="text-orange-accent">Opportunities</span>
+            </h2>
+            <p class="text-lg mb-12 animated-element animate-fade-in delay-2800">
+                Enhance your skills with curated training programs from industry experts worldwide
+            </p>
+            <div id="training-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Training cards will be dynamically inserted here by script.js -->
+                <p class="text-center text-gray-400 col-span-full">Loading featured trainings...</p>
+            </div>
+            <a href="trainings.html" class="btn-gradient mt-12 py-3 px-8 rounded-full text-lg font-semibold animated-element animate-fade-in delay-3700">
+                View All Trainings
+            </a>
+            <div class="mt-12 flex flex-wrap justify-center gap-8 text-center">
+                <div class="animated-element animate-fade-in delay-3800">
+                    <p class="text-4xl font-bold">50+</p>
+                    <p class="text-lg">Training Programs</p>
+                </div>
+                <div class="animated-element animate-fade-in delay-3900">
+                    <p class="text-4xl font-bold">10K+</p>
+                    <p class="text-lg">Students Trained</p>
+                </div>
+                <div class="animated-element animate-fade-in delay-4000">
+                    <p class="text-4xl font-bold">95%</p>
+                    <p class="text-lg">Completion Rate</p>
+                </div>
+                <div class="animated-element animate-fade-in delay-4100">
+                    <p class="text-4xl font-bold">4.8/5</p>
+                    <p class="text-lg">Average Rating</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 px-4 text-center">
+            <!-- Hidden original heading -->
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 animated-element animate-fade-in delay-4200 hidden">
+                About <span class="text-orange-accent">Opp4You</span>
+            </h2>
+            <p class="text-lg mb-12 max-w-3xl mx-auto animated-element animate-fade-in delay-4300">
+                Founded by Nasrullah Qasim, Opp4You is dedicated to connecting global talent with remote and international career opportunities. We believe that geography should never limit your potential.
+            </p>
+            
+            <!-- Start of Animated About Section Content -->
+            <div class="about-section-container w-full max-w-5xl mx-auto text-white">
+                <!-- Animated Gradient Background Layer -->
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-500 via-purple-600 to-red-500 opacity-70 animate-gradient-xy filter blur-3xl"></div>
+
+                <!-- Content Overlay -->
+                <div class="relative z-10">
+                    <!-- Header Section -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+                        <div class="mb-6 md:mb-0">
+                            <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-2 leading-tight text-gradient-purple-orange">
+                                EMPOWERING GLOBAL TALENT
+                            </h1>
+                            <p class="text-xl md:text-2xl font-medium text-purple-300 tracking-wide border-b-2 border-purple-500 pb-1 inline-block">
+                                At Opp4You, we believe in a world where your potential is limitless, regardless of your location. We're committed to bridging the gap between exceptional talent and unparalleled remote career opportunities worldwide.
+                            </p>
+                        </div>
+                        <div class="flex space-x-5">
+                            <!-- Social Icons with provided URLs -->
+                            <a href="https://www.youtube.com/@Nasrqasimroonjha" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors text-3xl">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/nasr-qasim-roonjha/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors text-3xl">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://www.instagram.com/itsmecaptainnasr/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors text-3xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Our Team/Profiles Section -->
+                    <div class="mt-16">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center border-b-2 border-orange-500 pb-3 inline-block mx-auto text-gradient-purple-orange">
+                            MEET THE FOUNDER
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                            <!-- Profile Card 1 -->
+                            <div class="profile-card bg-gray-900 rounded-xl overflow-hidden flex flex-col items-center text-center p-6">
+                                <img src="nasr2.jpeg" alt="Nasr Qasim Roonjha 1" class="w-40 h-40 rounded-full mb-4 border-4 border-purple-500">
+                                <h3 class="text-xl font-semibold mb-1">Nasr Qasim Roonjha</h3>
+                                <p class="text-purple-300 text-sm">Founder & CEO</p>
+                            </div>
+                            <!-- Profile Card 2 (You can add more if needed, or remove if only one founder) -->
+                            <div class="profile-card bg-gray-900 rounded-xl overflow-hidden flex flex-col items-center text-center p-6">
+                                <img src="nasr3.jpeg" alt="Nasr Qasim Roonjha 2" class="w-40 h-40 rounded-full mb-4 border-4 border-purple-500">
+                                <h3 class="text-xl font-semibold mb-1"> Inspiring the Next Generation</h3>
+                                <p class="text-purple-300 text-sm">Youth Advocate & Change Drive</p>
+                            </div>
+                            <!-- Profile Card 3 (You can add more if needed, or remove if only one founder) -->
+                            <div class="profile-card bg-gray-900 rounded-xl overflow-hidden flex flex-col items-center text-center p-6">
+                                <img src="nasr.jpeg" alt="Nasr Qasim Roonjha 3" class="w-40 h-40 rounded-full mb-4 border-4 border-purple-500">
+                                <h3 class="text-xl font-semibold mb-1"> Empowering Through Education</h3>
+                                <p class="text-purple-300 text-sm">Community Educator & Trainer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End of Animated About Section Content -->
+
+            <div class="max-w-5xl mx-auto text-left mb-12 animated-element animate-fade-in delay-4600">
+                <br><br>
+                <h3 class="text-2xl font-bold mb-4">Why Choose Opp4You?</h3>
+                <ul class="text-lg text-gray-200 space-y-2 list-disc list-inside">
+                    <li>Curated remote and international opportunities</li>
+                    <li>Direct connections with global employers</li>
+                    <li>Career guidance and resources</li>
+                    <li>Community of international professionals</li>
+                </ul>
+            </div>
+
+            <div class="mt-12 flex flex-wrap justify-center gap-8 text-center">
+                <div class="glass-card p-6 rounded-xl text-center animated-element animate-fade-in delay-4700">
+                    <div class="icon-bg-gradient-blue p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-globe text-3xl text-white"></i>
+                    </div>
+                    <p class="text-4xl font-bold">50+</p>
+                    <p class="text-lg">Countries Served</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center animated-element animate-fade-in delay-4800">
+                    <div class="icon-bg-gradient-pink p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-users text-3xl text-white"></i>
+                    </div>
+                    <p class="text-4xl font-bold">100K+</p>
+                    <p class="text-lg">Job Seekers</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center animated-element animate-fade-in delay-4900">
+                    <div class="icon-bg-gradient-green p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-handshake text-3xl text-white"></i>
+                    </div>
+                    <p class="text-4xl font-bold">500+</p>
+                    <p class="text-lg">Partner Companies</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl text-center animated-element animate-fade-in delay-5000">
+                    <div class="icon-bg-gradient-orange p-4 inline-block rounded-lg mb-4">
+                        <i class="fas fa-heart text-3xl text-white"></i>
+                    </div>
+                    <p class="text-4xl font-bold">95%</p>
+                    <p class="text-lg">Success Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 animated-element animate-fade-in delay-5100">
+                Contact <span class="text-orange-accent">Us</span>
+            </h2>
+            <p class="text-lg mb-12 max-w-3xl mx-auto animated-element animate-fade-in delay-5200">
+                Have questions or need assistance? Get in touch with our team!
+            </p>
+            <div class="glass-card p-8 rounded-lg shadow-lg max-w-md mx-auto text-white">
+                <form id="contact-form" class="space-y-4">
+                    <div>
+                        <label for="contact-name" class="block text-lg font-medium mb-2">Name</label>
+                        <input type="text" id="contact-name" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                    </div>
+                    <div>
+                        <label for="contact-email" class="block text-lg font-medium mb-2">Email</label>
+                        <input type="email" id="contact-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                    </div>
+                    <div>
+                        <label for="contact-message" class="block text-lg font-medium mb-2">Message</label>
+                        <textarea id="contact-message" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Send Message</button>
+                    <p id="contact-error-message" class="text-red-400 text-center mt-4 hidden"></p>
+                    <p id="contact-success-message" class="text-green-400 text-center mt-4 hidden"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-purple py-12 px-4">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 text-white">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold">Opp4You</span>
+                </div>
+                <p class="text-gray-300 text-sm">Connecting global talent with remote and international career opportunities. Founded by Nasrullah Qasim to democratize access to worldwide careers.</p>
+                <!-- Added personal contact information -->
+                <p class="text-gray-300 text-sm"><i class="fas fa-phone mr-2"></i>+92 315 2914836 (Phone/WhatsApp)</p>
+                <p class="text-gray-300 text-sm"><i class="fas fa-envelope mr-2"></i>nasrqasimroonjha10@gmail.com</p>
+                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-2"></i>Bela, Lasbela District, Balochistan, Pakistan</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">For Job Seekers</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="jobs.html" class="hover:text-light-purple transition duration-300">Browse Jobs</a></li>
+                    <li><a href="trainings.html" class="hover:text-light-purple transition duration-300">Training Programs</a></li>
+                    <li><a href="resources.html" class="hover:text-light-purple transition duration-300">Career Resources</a></li>
+                    <li><a href="cv-builder.html" class="hover:text-light-purple transition duration-300">Resume Builder</a></li>
+                    <li><a href="interview-preparation-guide.html" class="hover:text-light-purple transition duration-300">Interview Tips</a></li>
+                    <li><a href="salary-negotiation-guide.html" class="hover:text-light-purple transition duration-300">Salary Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">For Employers</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Post a Job</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Search Candidates</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Pricing Plans</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Employer Resources</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Success Stories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Company</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#about" class="hover:text-light-purple transition duration-300">About Us</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Our Team</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Careers</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Press</a></li>
+                    <li><a href="#contact" class="hover:text-light-purple transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Help Center</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Cookie Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto text-center text-gray-400 text-sm mt-12 border-t border-gray-700 pt-8">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.linkedin.com/in/nasr-qasim-roonjha/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin-in text-xl"></i></a>
+                <a href="https://www.facebook.com/NasrqasimRoonjha" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="https://twitter.com/Nasrullahqasim01" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="https://www.instagram.com/stories/itsmecaptainnasr/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram text-xl"></i></a>
+            </div>
+            <p>&copy; 2025 Opp4You. All rights reserved.</p>
+            <p>Founded by Nasrullah Qasim</p>
+        </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-button absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign In</h2>
+            <form id="signin-form" class="space-y-4">
+                <div>
+                    <label for="signin-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signin-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signin-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signin-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign In</button>
+                <p id="signin-error-message" class="text-red-400 text-center mt-4 hidden"></p>
+            </form>
+            <p class="text-center mt-4 text-gray-300">Don't have an account? <a href="#" id="switch-to-signup" class="text-light-purple hover:underline">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-button absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign Up</h2>
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <label for="signup-username" class="block text-lg font-medium mb-2">Username</label>
+                    <input type="text" id="signup-username" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signup-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signup-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign Up</button>
+                <p id="signup-error-message" class="text-red-400 text-center mt-4 hidden"></p>
+            </form>
+            <p class="text-center mt-4 text-gray-300">Already have an account? <a href="#" id="switch-to-signin" class="text-light-purple hover:underline">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletter-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-button absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Subscribe to Newsletter</h2>
+            <form id="newsletter-form" class="space-y-4">
+                <div>
+                    <label for="newsletter-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="newsletter-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Subscribe</button>
+                <p id="newsletter-error-message" class="text-red-400 text-center mt-4 hidden"></p>
+                <p id="newsletter-success-message" class="text-green-400 text-center mt-4 hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

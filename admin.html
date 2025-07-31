@@ -1,0 +1,369 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opp4You Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css"> <!-- Link to your existing style.css for common styles -->
+    <style>
+        /* Custom styles for admin panel - Overrides and additions */
+        body {
+            background-color: #1a1a2e; /* Dark purple background */
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .btn-gradient {
+            background: linear-gradient(to right, var(--button-gradient-start), var(--button-gradient-end));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* Full rounded */
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(to right, var(--button-hover-gradient-start), var(--button-hover-gradient-end));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px; /* Ensure table doesn't get too small */
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        th {
+            background-color: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            color: #ffffff;
+        }
+        td {
+            color: #e0e0e0;
+        }
+        tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .action-buttons button {
+            margin-right: 8px;
+            padding: 6px 12px;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .btn-edit {
+            background-color: #3b82f6; /* Blue */
+            color: white;
+        }
+        .btn-edit:hover {
+            background-color: #2563eb;
+        }
+        .btn-delete {
+            background-color: #ef4444; /* Red */
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #dc2626;
+        }
+        .btn-add {
+            background-color: #22c55e; /* Green */
+            color: white;
+        }
+        .btn-add:hover {
+            background-color: #16a34a;
+        }
+        .modal {
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            color: white;
+            position: relative;
+        }
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .modal-buttons .btn-red, .modal-buttons .btn-blue {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .modal-buttons .btn-red {
+            background-color: #ef4444;
+            color: white;
+        }
+        .modal-buttons .btn-red:hover {
+            background-color: #dc2626;
+        }
+        .modal-buttons .btn-blue {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .modal-buttons .btn-blue:hover {
+            background-color: #2563eb;
+        }
+        .close-button {
+            cursor: pointer;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        .message-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .message-box.success {
+            background-color: #10b981; /* Green-500 */
+            color: white;
+        }
+        .message-box.error {
+            background-color: #ef4444; /* Red-500 */
+            color: white;
+        }
+        /* Initially hide the main content until auth state is determined */
+        #main-content-wrapper {
+            visibility: hidden; /* Use visibility instead of display to prevent layout shifts */
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s linear;
+        }
+        #main-content-wrapper.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Tab button styles */
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* Tailwind's rounded-full */
+            font-weight: 600; /* Tailwind's font-semibold */
+            transition: all 0.2s ease;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .tab-button.active {
+            background: linear-gradient(to right, #8A72F7, #6B4EEB);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-color: transparent;
+        }
+        .tab-button:not(.active):hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="selection:bg-light-purple selection:text-white">
+
+    <header class="bg-primary-purple p-4 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold text-white">Opp4You Admin</span>
+                </a>
+            </div>
+            <div id="user-info" class="hidden md:flex items-center space-x-2">
+                <span id="welcome-message" class="text-white text-lg font-medium"></span>
+                <button id="signout-button" class="py-2 px-4 rounded-full bg-red-500 hover:bg-red-700 transition duration-300">
+                    Sign Out
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Wrap main content in a div that will be hidden by default -->
+    <div id="main-content-wrapper">
+        <main class="container mx-auto py-8">
+            <!-- Not Authorized Message -->
+            <div id="not-authorized-message" class="hidden glass-card p-8 rounded-lg shadow-lg max-w-md mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4 text-red-400">Access Denied</h2>
+                <p class="text-lg mb-6">You must be logged in as an administrator to access this panel.</p>
+                <button id="go-to-signin-button" class="btn-gradient py-3 px-8 rounded-full text-lg font-semibold">Go to Sign In</button>
+            </div>
+
+            <!-- Admin Panel Content (hidden by default, shown if authorized) -->
+            <div id="admin-panel-content" class="hidden">
+                <h1 class="text-4xl font-bold text-center mb-8">Admin Dashboard</h1>
+
+                <!-- Tab Navigation -->
+                <div class="flex justify-center space-x-4 mb-8">
+                    <button id="jobs-tab-button" class="tab-button active">Manage Jobs</button>
+                    <button id="trainings-tab-button" class="tab-button">Manage Trainings</button>
+                    <button id="companies-tab-button" class="tab-button">Manage Companies</button>
+                </div>
+
+                <!-- Jobs Management Section -->
+                <section id="jobs-section" class="glass-card p-6 rounded-lg shadow-lg mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold">Jobs</h2>
+                        <button id="add-job-button" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold">
+                            <i class="fas fa-plus mr-2"></i> Add New Job
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Company</th>
+                                    <th>Location</th>
+                                    <th>Type</th>
+                                    <th>Salary</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jobs-table-body">
+                                <!-- Jobs will be loaded here by admin-script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Trainings Management Section -->
+                <section id="trainings-section" class="glass-card p-6 rounded-lg shadow-lg mb-8 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold">Trainings</h2>
+                        <button id="add-training-button" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold">
+                            <i class="fas fa-plus mr-2"></i> Add New Training
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Provider</th>
+                                    <th>Category</th>
+                                    <th>Level</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trainings-table-body">
+                                <!-- Trainings will be loaded here by admin-script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Companies Management Section -->
+                <section id="companies-section" class="glass-card p-6 rounded-lg shadow-lg mb-8 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold">Companies</h2>
+                        <button id="add-company-button" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold">
+                            <i class="fas fa-plus mr-2"></i> Add New Company
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Industry</th>
+                                    <th>Location</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="companies-table-body">
+                                <!-- Companies will be loaded here by admin-script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Job/Training/Company Action Modal (Unified) -->
+    <div id="action-modal" class="modal fixed inset-0 hidden">
+        <div class="modal-content">
+            <button class="close-button absolute top-4 right-4 text-white text-2xl" onclick="closeModal(document.getElementById('action-modal'))">&times;</button>
+            <h3 id="action-modal-title" class="text-2xl font-bold mb-4 text-center">Add New Item</h3>
+            <form id="action-form" class="space-y-4"></form>
+            <p id="action-modal-message-box" class="text-center mt-4 hidden"></p>
+            <div class="modal-buttons">
+                <button type="submit" form="action-form" id="action-modal-submit-button" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold">Submit</button>
+                <button type="button" onclick="closeModal(document.getElementById('action-modal'))" class="py-2 px-6 rounded-full text-lg font-semibold bg-gray-600 hover:bg-gray-700">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmation-modal" class="modal fixed inset-0 hidden">
+        <div class="modal-content">
+            <h3 id="confirmation-title" class="text-2xl font-bold mb-4">Confirm Action</h3>
+            <p id="confirmation-message" class="text-lg mb-6">Are you sure you want to proceed?</p>
+            <div class="modal-buttons">
+                <button id="confirm-yes" class="btn-red">Yes</button>
+                <button id="confirm-no" class="btn-blue">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign In Modal (for Admin Panel access) -->
+    <div id="signin-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-button absolute top-4 right-4 text-white text-2xl" onclick="closeModal(document.getElementById('signin-modal'))">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign In</h2>
+            <form id="signin-form" class="space-y-4">
+                <div>
+                    <label for="signin-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signin-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signin-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signin-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign In</button>
+            </form>
+            <p id="modal-message-box" class="text-red-400 text-center mt-4"></p>
+        </div>
+    </div>
+
+    <script type="module" src="admin-script.js"></script>
+    <script>
+        // Get the main content wrapper
+        const mainContentWrapper = document.getElementById('main-content-wrapper');
+
+        // This script will run immediately after the DOM is parsed but before admin-script.js is fully executed.
+        // It listens for a custom event dispatched by admin-script.js once authentication is determined.
+        document.addEventListener('adminAuthDetermined', () => {
+            mainContentWrapper.classList.add('visible');
+        });
+    </script>
+</body>
+</html>

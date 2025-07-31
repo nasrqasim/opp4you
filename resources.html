@@ -1,0 +1,362 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - Opp4You</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Custom CSS variables for consistent colors */
+        :root {
+            --primary-purple: #6B4EEB;
+            --light-purple: #8A72ED;
+            --dark-purple: #1a1a2e;
+            --button-gradient-start: #8A72ED;
+            --button-gradient-end: #6B4EEB;
+            --button-hover-gradient-start: #6B4EEB;
+            --button-hover-gradient-end: #8A72ED;
+            --orange-accent: #FF7F50; /* Coral color for accents */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-purple);
+            color: #ffffff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1.25rem;
+            box-shadow: 0 6px 40px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Ensures content pushes button to bottom */
+            min-height: 22rem; /* Adjusted minimum height to make cards less "big" */
+        }
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .glass-card h2, .glass-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+        }
+        .glass-card p {
+            font-size: 1rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Allows paragraph to take up available space, pushing button down */
+        }
+        .glass-card ul {
+            color: #ffffff;
+        }
+        .glass-card .btn-gradient {
+            background: linear-gradient(to right, var(--button-gradient-start), var(--button-gradient-end));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: auto; /* Ensures button sticks to the bottom */
+        }
+        .glass-card .btn-gradient:hover {
+            background: linear-gradient(to right, var(--button-hover-gradient-start), var(--button-hover-gradient-end));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Styling for the main attractive heading */
+        .attractive-heading {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #FFFFFF; /* Changed to solid white */
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body class="selection:bg-light-purple selection:text-white">
+
+    <!-- Header -->
+    <header class="bg-primary-purple p-4 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold text-white">Opp4You</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <ul class="hidden md:flex space-x-8 text-lg font-medium">
+                <li><a href="index.html" class="text-white hover:text-light-purple transition duration-300">Home</a></li>
+                <li><a href="jobs.html" class="text-white hover:text-light-purple transition duration-300">Jobs</a></li>
+                <li><a href="companies.html" class="text-white hover:text-light-purple transition duration-300">Companies</a></li>
+                <li><a href="trainings.html" class="text-white hover:text-light-purple transition duration-300">Trainings</a></li>
+                <li><a href="resources.html" class="text-white hover:text-light-purple transition duration-300">Resources</a></li>
+                <li><a href="index.html#about" class="text-white hover:text-light-purple transition duration-300">About</a></li>
+                <!-- Admin link will be managed by script.js -->
+                <li id="admin-link-desktop" class="hidden"><a href="admin.html" class="hover:text-light-purple transition duration-300 font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="hidden md:flex items-center space-x-4">
+                <!-- Search Input and Button -->
+                <div class="relative">
+                    <button id="search-button" class="text-white hover:text-light-purple transition duration-300">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <input type="text" id="global-search-input" placeholder="Search..." class="absolute top-10 right-0 w-48 p-2 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple text-white placeholder-white hidden z-50">
+                </div>
+                <button id="newsletter-button" class="text-white hover:text-light-purple transition duration-300">
+                    <i class="fas fa-bell text-xl"></i>
+                </button>
+                <div id="auth-buttons">
+                    <button id="signin-button" class="py-2 px-4 rounded-full border border-white text-white hover:bg-white hover:text-primary-purple transition duration-300">
+                        Sign In
+                    </button>
+                    <button id="signup-button" class="py-2 px-4 rounded-full bg-light-purple text-white hover:bg-dark-purple transition duration-300">
+                        Sign Up
+                    </button>
+                </div>
+                <div id="user-info" class="hidden flex items-center space-x-2">
+                    <span id="welcome-message" class="text-white text-lg font-medium"></span>
+                    <button id="signout-button" class="py-2 px-4 rounded-full bg-red-500 hover:bg-red-700 transition duration-300">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="md:hidden fixed inset-0 bg-primary-purple bg-opacity-95 z-40 hidden flex flex-col items-center justify-center space-y-8 text-2xl">
+            <button id="close-menu-button" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
+            <ul class="flex flex-col space-y-6 text-white text-center">
+                <li><a href="index.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Home</a></li>
+                <li><a href="jobs.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Jobs</a></li>
+                <li><a href="companies.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Companies</a></li>
+                <li><a href="trainings.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Trainings</a></li>
+                <li><a href="resources.html" class="hover:text-light-purple transition duration-300 mobile-menu-link">Resources</a></li>
+                <li><a href="index.html#about" class="hover:text-light-purple transition duration-300 mobile-menu-link">About</a></li>
+                <li id="admin-link-mobile" class="hidden"><a href="admin.html" class="hover:text-light-purple transition duration-300 mobile-menu-link font-bold text-orange-accent">Admin</a></li>
+            </ul>
+            <div class="flex flex-col space-y-4 mt-8">
+                <button id="mobile-signin-button" class="py-2 px-6 rounded-full border border-white text-white hover:bg-white hover:text-primary-purple transition duration-300">
+                    Sign In
+                </button>
+                <button id="mobile-signup-button" class="py-2 px-6 rounded-full bg-light-purple text-white hover:bg-dark-purple transition duration-300">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto py-8">
+        <h1 class="attractive-heading">Empower Your Career Journey: Essential Resources at Your Fingertips</h1>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Resource Card 1: Resume and CV Builder -->
+            <div class="glass-card p-6 rounded-lg shadow-lg flex flex-col items-center text-center justify-between h-full">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mb-4 icon-bg-gradient-blue">
+                    <i class="fas fa-file-alt text-4xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Write CV or Build Resume</h2>
+                <p class="text-gray-300 mb-4 flex-grow">Create professional resumes and CVs with ease using our intuitive builder.</p>
+                <a href="cv-builder.html" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    Start Building <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Resource Card 4: Skill Development Courses (Moved to 2nd place, Heading changed) -->
+            <div class="glass-card p-6 rounded-lg shadow-lg flex flex-col items-center text-center justify-between h-full">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mb-4 icon-bg-gradient-blue">
+                    <i class="fas fa-laptop-code text-4xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Master Your Skills: Top Platforms for Growth</h2>
+                <p class="text-gray-300 mb-4 flex-grow">Enhance your skills with recommended online courses and platforms.</p>
+                <a href="Skill-Development-Course.html" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    Explore Courses <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Resource Card 2: Interview Preparation Guides (Now 3rd) -->
+            <div class="glass-card p-6 rounded-lg shadow-lg flex flex-col items-center text-center justify-between h-full">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mb-4 icon-bg-gradient-pink">
+                    <i class="fas fa-microphone-alt text-4xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Interview Preparation Guides</h2>
+                <p class="text-gray-300 mb-4 flex-grow">Master your interviews with our comprehensive guides and tips.</p>
+                <a href="interview-preparation-guide.html" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    Learn More <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Resource Card 3: Career Advice Blog (Now 4th) -->
+            <div class="glass-card p-6 rounded-lg shadow-lg flex flex-col items-center text-center justify-between h-full">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mb-4 icon-bg-gradient-green">
+                    <i class="fas fa-blog text-4xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Career Advice Blog</h2>
+                <p class="text-gray-300 mb-4 flex-grow">Stay updated with the latest career trends and expert advice.</p>
+                <a href="career-advice.resources.html" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    Read Articles <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Resource Card 5: Networking Tips (Position unchanged relative to others, now 5th) -->
+            <div class="glass-card p-6 rounded-lg shadow-lg flex flex-col items-center text-center justify-between h-full">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mb-4 icon-bg-gradient-pink">
+                    <i class="fas fa-users text-4xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Networking Tips</h2>
+                <p class="text-gray-300 mb-4 flex-grow">Build valuable connections with our expert networking strategies.</p>
+                <a href="networking-tips.html" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    Get Tips <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <!-- Resource Card 6: Salary Negotiation Guide (Position unchanged relative to others, now 6th) -->
+            <div class="glass-card p-6 rounded-lg shadow-lg flex flex-col items-center text-center justify-between h-full">
+                <div class="w-20 h-20 rounded-full flex items-center justify-center mb-4 icon-bg-gradient-green">
+                    <i class="fas fa-hand-holding-usd text-4xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Salary Negotiation Guide</h2>
+                <p class="text-gray-300 mb-4 flex-grow">Learn how to negotiate your worth and secure better compensation.</p>
+                <a href="Salary Negotiation Guide.html" class="btn-gradient py-2 px-6 rounded-full text-lg font-semibold mt-auto">
+                    Read Guide <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-purple py-12 px-4">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-white">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                    <img src="Impactful 'Opp4You' Logo Aesthetic.png" alt="Opp4You Logo" class="rounded-full w-10 h-10">
+                    <span class="text-2xl font-extrabold">Opp4You</span>
+                </div>
+                <p class="text-gray-300 text-sm">Connecting global talent with remote and international career opportunities. Founded by Nasrullah Qasim to democratize access to worldwide careers.</p>
+                <!-- Added personal contact information -->
+                <p class="text-gray-300 text-sm"><i class="fas fa-phone mr-2"></i>+92 315 2914836 (Phone/WhatsApp)</p>
+                <p class="text-300 text-sm"><i class="fas fa-envelope mr-2"></i>nasrqasimroonjha10@gmail.com</p>
+                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-2"></i>Bela, Lasbela District, Balochistan, Pakistan</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">For Job Seekers</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="jobs.html" class="hover:text-light-purple transition duration-300">Browse Jobs</a></li>
+                    <li><a href="trainings.html" class="hover:text-light-purple transition duration-300">Training Programs</a></li>
+                    <li><a href="resources.html" class="hover:text-light-purple transition duration-300">Career Resources</a></li>
+                    <li><a href="cv-builder.html" class="hover:text-light-purple transition duration-300">Resume Builder</a></li>
+                    <li><a href="interview-prep-guide.html" class="hover:text-light-purple transition duration-300">Interview Tips</a></li>
+                    <li><a href="salary-guide.html" class="hover:text-light-purple transition duration-300">Salary Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Company</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">About Us</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Our Team</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Careers</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Press</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Help Center</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Cookie Policy</a></li>
+                    <li><a href="#" class="hover:text-light-purple transition duration-300">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto text-center text-gray-400 text-sm mt-12 border-t border-gray-700 pt-8">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.linkedin.com/in/nasr-qasim-roonjha/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-linkedin-in text-xl"></i></a>
+                <a href="https://www.facebook.com/NasrqasimRoonjha" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="https://twitter.com/Nasrullahqasim01" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="https://www.instagram.com/stories/itsmecaptainnasr/" target="_blank" class="text-gray-400 hover:text-white transition duration-300"><i class="fab fa-instagram text-xl"></i></a>
+            </div>
+            <p>&copy; 2025 Opp4You. All rights reserved.</p>
+            <p>Founded by Nasrullah Qasim</p>
+        </div>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-modal absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign In</h2>
+            <form id="signin-form" class="space-y-4">
+                <div>
+                    <label for="signin-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signin-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signin-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signin-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign In</button>
+            </form>
+            <p id="modal-message-box" class="text-red-400 text-center mt-4"></p>
+            <p class="text-center mt-4 text-gray-300">Don't have an account? <a href="#" id="switch-to-signup" class="text-light-purple hover:underline">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="glass-card p-8 rounded-lg shadow-lg max-w-md w-full text-white relative">
+            <button class="close-modal absolute top-4 right-4 text-white text-2xl">&times;</button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Sign Up</h2>
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <label for="signup-email" class="block text-lg font-medium mb-2">Email</label>
+                    <input type="email" id="signup-email" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <div>
+                    <label for="signup-password" class="block text-lg font-medium mb-2">Password</label>
+                    <input type="password" id="signup-password" class="w-full p-3 rounded-md bg-white bg-opacity-10 border border-white border-opacity-20 focus:outline-none focus:ring-2 focus:ring-light-purple" required>
+                </div>
+                <button type="submit" class="btn-gradient w-full py-3 rounded-full text-lg font-semibold">Sign Up</button>
+            </form>
+            <p id="signup-modal-message-box" class="text-red-400 text-center mt-4"></p>
+            <p class="text-center mt-4 text-gray-300">Already have an account? <a href="#" id="switch-to-signin-from-signup" class="text-light-purple hover:underline">Sign In</a></p>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
