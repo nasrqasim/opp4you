@@ -1,0 +1,13 @@
+ {
+  "functions": {
+    "source": "opp4you_functions"
+  },
+  "hosting": {
+    "public": "public", // change this if your website folder has a different name
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

@@ -1,2 +1,38 @@
-# opp4you
-Opportunities for You - Job and Training Platform
+ Opp4You - Opportunities for YouOverviewOpp4You is a comprehensive web platform designed to connect job seekers with remote and international career opportunities, as well as valuable training programs and resources. The platform aims to democratize access to global career paths, providing a user-friendly interface for discovering, applying for, and managing career growth.FeaturesUser-Facing FeaturesDynamic Job Listings: Browse a wide range of job opportunities with detailed descriptions.Dynamic Training Programs: Discover various training courses to enhance skills, including details on provider, category, level, duration, and mode (online/offline/hybrid).Advanced Search & Filtering: Efficiently find jobs and trainings using keywords, location, category, job type, salary range, and training level/mode.Company Directory: Explore profiles of companies offering opportunities.Career Resources: Access guides and tips for resume building, interview preparation, networking, and salary negotiation.User Authentication: Secure sign-up and sign-in functionality.Newsletter Subscription: Stay updated with the latest opportunities and career insights.Contact Form: Easily get in touch with the Opp4You team.Admin Panel FeaturesJob Management (CRUD): Administrators can Create, Read, Update, and Delete job listings.Training Management (CRUD): Administrators can Create, Read, Update, and Delete training programs.Company Management (CRUD): Administrators can Create, Read, Update, and Delete company profiles.Admin Authentication: Secure access to the admin panel for authorized users only.Technologies UsedFrontendHTML5: Structure of the web pages.Tailwind CSS: A utility-first CSS framework for rapid and responsive styling.JavaScript (ES6+): For dynamic content rendering, form handling, and API interactions.Firebase SDK (Client-side): For user authentication (Sign-up, Sign-in, Sign-out).BackendNode.js: JavaScript runtime environment.Express.js: Web application framework for building RESTful APIs.MongoDB: NoSQL database for storing job listings, training programs, company data, newsletter subscribers, and contact messages.MongoDB Driver for Node.js: To interact with the MongoDB database.Firebase Admin SDK: For server-side authentication verification (e.g., checking admin claims) and potentially managing users.dotenv: For managing environment variables securely.cors: Middleware for enabling Cross-Origin Resource Sharing.Getting StartedTo run this project locally, follow these steps:1. PrerequisitesNode.js and npm: Make sure you have Node.js (which includes npm) installed. You can download it from nodejs.org.MongoDB:Local Installation: Install MongoDB Community Server on your machine. Follow the instructions on the MongoDB website.MongoDB Compass: (Optional, but recommended) Download and install MongoDB Compass for a graphical interface to manage your local database.Git: Install Git from git-scm.com.Firebase Project:Create a Firebase project in the Firebase Console.Enable Authentication (Email/Password provider).Enable Firestore Database.Generate a Service Account Key: Go to Project settings > Service accounts. Click "Generate new private key" and download the JSON file. You will use its content in your .env file.2. Local SetupClone the repository:git clone https://github.com/YOUR_USERNAME/Opp4You-Website.git
+cd Opp4You-Website
+(Replace YOUR_USERNAME with your actual GitHub username and Opp4You-Website with your repository name if different)Install Node.js dependencies:npm install
+Create a .env file: In the root of your project directory, create a file named .env. This file will store your sensitive environment variables.# MongoDB Connection String
+MONGODB_URI=mongodb://127.0.0.1:27017/opp4you_db
+
+# Firebase Admin SDK Service Account Key (JSON string)
+# IMPORTANT: Replace with the actual JSON content from your downloaded Firebase service account key file.
+# Ensure it's a single line, escaped if necessary, or paste the raw JSON string.
+# Example (truncated):
+# FIREBASE_SERVICE_ACCOUNT_KEY={"type": "service_account", "project_id": "your-project-id", "private_key_id": "...", "private_key": "-----BEGIN PRIVATE KEY-----...", "client_email": "...", "client_id": "...", "auth_uri": "...", "token_uri": "...", "auth_provider_x509_cert_url": "...", "client_x509_cert_url": "...", "universe_domain": "..."}
+FIREBASE_SERVICE_ACCOUNT_KEY={YOUR_FIREBASE_SERVICE_ACCOUNT_KEY_JSON_STRING_HERE}
+
+# Port for the Express server
+PORT=3003
+Note: For FIREBASE_SERVICE_ACCOUNT_KEY, you need to copy the entire content of the JSON file you downloaded from Firebase and paste it as a single-line string. Be careful with special characters; sometimes it's easier to just paste the raw JSON directly if your dotenv library handles it.Start your MongoDB server:Ensure your MongoDB daemon (mongod) is running. If you installed it locally, you might need to start it as a service or run mongod --dbpath /path/to/your/data in a separate terminal.Run the backend server:node server.js
+You should see messages like "Connected to MongoDB successfully!" and "Server running on port 3003".Open the frontend:Open index.html (or jobs.html, trainings.html, companies.html, resources.html, admin.html) in your web browser. Since the frontend fetches data from http://localhost:3003/api, it will connect to your running backend.3. Populating Data (Optional, for testing)You can use a tool like Postman, Insomnia, or even the admin.html panel (after logging in as an admin) to add initial data for jobs, trainings, and companies to your MongoDB database.To make a user an admin in Firebase: You'll need to use the Firebase Admin SDK (which your server.js uses) to set a custom claim. This is typically done via a script or an admin function. For example, you could write a small Node.js script:// makeAdmin.js (run this once locally)
+const admin = require('firebase-admin');
+const serviceAccount = require('./path/to/your/serviceAccountKey.json'); // Replace with actual path
+
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount)
+});
+
+const uid = 'USER_UID_TO_MAKE_ADMIN'; // Replace with the UID of the user you want to make admin
+
+admin.auth().setCustomUserClaims(uid, { admin: true })
+  .then(() => {
+    console.log(`Custom claim 'admin: true' set for user ${uid}`);
+    process.exit();
+  })
+  .catch((error) => {
+    console.error('Error setting custom claim:', error);
+    process.exit(1);
+  });
+Remember to replace USER_UID_TO_MAKE_ADMIN and path/to/your/serviceAccountKey.json.DeploymentThis project consists of a frontend (HTML, CSS, JavaScript) and a backend (Node.js/Express, MongoDB). For full deployment, you will need to host both parts.Frontend Hosting:Netlify / Vercel: Recommended for static sites. They can connect directly to your GitHub repository for continuous deployment.Firebase Hosting: Another excellent option, especially if you're already using Firebase.Backend Hosting:Render.com: A popular choice for Node.js applications, offering a generous free tier for basic services.Heroku: Another option, though its free tier has become more limited.Vercel / Netlify Serverless Functions: If your backend API endpoints are simple and stateless, you could refactor them into serverless functions.Database Hosting:MongoDB Atlas: The official cloud-hosted MongoDB service. It offers a free tier (M0 cluster) and is highly recommended for cloud deployment.Important Deployment Note: Once your backend is deployed to a live URL (e.g., https://your-backend-app.render.com), you must update the BASE_URL variable in your script.js and admin-script.js files to point to this new live URL instead of http://localhost:3003.// In script.js and admin-script.js
+const BASE_URL = 'https://your-live-backend-url.com/api'; // Update this for production
+ContributingFeel free to fork this repository, make improvements, and submit pull requests.License[Choose a license, e.g., MIT License]This README.md file provides a great starting point for anyone looking at your project, including yourself in the future!
